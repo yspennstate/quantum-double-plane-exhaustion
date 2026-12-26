@@ -1,0 +1,306 @@
+{
+  "arxiv": {
+    "2305.03766": {
+      "id": "2305.03766v2",
+      "title": "Non-Abelian Topological Order and Anyons on a Trapped-Ion Processor",
+      "authors": [
+        "Mohsin Iqbal",
+        "Nathanan Tantivasadakarn",
+        "Ruben Verresen",
+        "Sara L. Campbell",
+        "Joan M. Dreiling",
+        "Caroline Figgatt",
+        "John P. Gaebler",
+        "Jacob Johansen",
+        "Michael Mills",
+        "Steven A. Moses",
+        "Juan M. Pino",
+        "Anthony Ransford",
+        "Mary Rowe",
+        "Peter Siegfried",
+        "Russell P. Stutz",
+        "Michael Foss-Feig",
+        "Ashvin Vishwanath",
+        "Henrik Dreyer"
+      ],
+      "published": "2023-05-05",
+      "journal_ref": "Nature 626 (2024) 505-511",
+      "doi": "10.1038/s41586-023-06934-4"
+    },
+    "1701.04456": {
+      "id": "1701.04456v2",
+      "title": "Anyons are not energy eigenspaces of quantum double Hamiltonians",
+      "authors": [
+        "Anna Komar",
+        "Olivier Landon-Cardinal"
+      ],
+      "published": "2017-01-16",
+      "journal_ref": "Phys. Rev. B 96, 195150 (2017)",
+      "doi": "10.1103/PhysRevB.96.195150"
+    },
+    "2107.01628": {
+      "id": "2107.01628v3",
+      "title": "Thermalization in Kitaev's quantum double models via Tensor Network techniques",
+      "authors": [
+        "Angelo Lucia",
+        "David P\u00e9rez-Garc\u00eda",
+        "Antonio P\u00e9rez-Hern\u00e1ndez"
+      ],
+      "published": "2021-07-04",
+      "journal_ref": "Forum of Mathematics, Sigma , Volume 11 , 2023 , e107",
+      "doi": "10.1017/fms.2023.98"
+    },
+    "1910.10309": {
+      "id": "1910.10309v1",
+      "title": "A dynamical Toric Code model with fusion and de-fusion",
+      "authors": [
+        "Bruno Nachtergaele",
+        "Nicholas E. Sherman"
+      ],
+      "published": "2019-10-23",
+      "journal_ref": "Phys. Rev. B 101, 115105 (2020)",
+      "doi": "10.1103/PhysRevB.101.115105"
+    },
+    "quant-ph/0610055": {
+      "id": "quant-ph/0610055v1",
+      "title": "Entanglement localization by a single defect in a spin chain",
+      "authors": [
+        "Tony J. G. Apollaro",
+        "Francesco Plastina"
+      ],
+      "published": "2006-10-09",
+      "journal_ref": "Phys. Rev. A 74, 062316 (2006).",
+      "doi": "10.1103/PhysRevA.74.062316"
+    },
+    "2310.19661": {
+      "id": "2310.19661v4",
+      "title": "Classification of the anyon sectors of Kitaev's quantum double model",
+      "authors": [
+        "Alex Bols",
+        "Siddharth Vadnerkar"
+      ],
+      "published": "2023-10-30",
+      "journal_ref": "",
+      "doi": "10.1007/s00220-025-05363-w"
+    },
+    "2102.07209": {
+      "id": "2102.07209v3",
+      "title": "Stability of the bulk gap for frustration-free topologically ordered quantum lattice systems",
+      "authors": [
+        "Bruno Nachtergaele",
+        "Robert Sims",
+        "Amanda Young"
+      ],
+      "published": "2021-02-14",
+      "journal_ref": "",
+      "doi": ""
+    },
+    "1109.1588": {
+      "id": "1109.1588v3",
+      "title": "Stability of Frustration-Free Hamiltonians",
+      "authors": [
+        "Spyridon Michalakis",
+        "Justyna Pytel"
+      ],
+      "published": "2011-09-07",
+      "journal_ref": "Commun. Math. Phys., Vol. 322, Issue 2, (2013), p. 277-302",
+      "doi": "10.1007/s00220-013-1762-6"
+    },
+    "2303.07379": {
+      "id": "2303.07379v1",
+      "title": "Dynamical abelian anyons with bound states and scattering states",
+      "authors": [
+        "Sven Bachmann",
+        "Bruno Nachtergaele",
+        "Siddharth Vadnerkar"
+      ],
+      "published": "2023-03-13",
+      "journal_ref": "J. Math. Phys. 64, 071903 (2023)",
+      "doi": "10.1063/5.0151232"
+    },
+    "2509.23734": {
+      "id": "2509.23734v2",
+      "title": "Haag Duality for 2D Quantum Spin Systems",
+      "authors": [
+        "Yoshiko Ogata",
+        "David P\u00e9rez-Garc\u00eda",
+        "Alberto Ruiz-de-Alarc\u00f3n"
+      ],
+      "published": "2025-09-28",
+      "journal_ref": "",
+      "doi": ""
+    },
+    "1001.0344": {
+      "id": "1001.0344v1",
+      "title": "Topological quantum order: stability under local perturbations",
+      "authors": [
+        "Sergey Bravyi",
+        "Matthew Hastings",
+        "Spyridon Michalakis"
+      ],
+      "published": "2010-01-03",
+      "journal_ref": "J. Math. Phys. 51 093512 (2010)",
+      "doi": "10.1063/1.3490195"
+    },
+    "cond-mat/0612281": {
+      "id": "cond-mat/0612281v2",
+      "title": "Universal properties of highly frustrated quantum magnets in strong magnetic fields",
+      "authors": [
+        "Oleg Derzhko",
+        "Johannes Richter",
+        "Andreas Honecker",
+        "Heinz-J\u00fcrgen Schmidt"
+      ],
+      "published": "2006-12-12",
+      "journal_ref": "Fizika Nizkikh Temperatur, 2007, v.33, No.9, p.982-996 [Low Temperature Physics -- September 2007 -- Volume 33, Issue 9, pp. 745-756]",
+      "doi": "10.1063/1.2780166"
+    },
+    "1608.04449": {
+      "id": "1608.04449v2",
+      "title": "The complete set of infinite volume ground states for Kitaev's abelian quantum double models",
+      "authors": [
+        "Matthew Cha",
+        "Pieter Naaijkens",
+        "Bruno Nachtergaele"
+      ],
+      "published": "2016-08-16",
+      "journal_ref": "Commun. Math. Phys. 357, 125-157 (2018)",
+      "doi": "10.1007/s00220-017-2989-4"
+    },
+    "2603.27436": {
+      "id": "2603.27436v1",
+      "title": "The Full Set of KMS-States for Abelian Kitaev Models",
+      "authors": [
+        "Danilo Polo Ojito",
+        "Emil Prodan"
+      ],
+      "published": "2026-03-28",
+      "journal_ref": "",
+      "doi": ""
+    },
+    "1908.02829": {
+      "id": "1908.02829v3",
+      "title": "Kitaev's quantum double model as an error correcting code",
+      "authors": [
+        "Shawn X. Cui",
+        "Dawei Ding",
+        "Xizhi Han",
+        "Geoffrey Penington",
+        "Daniel Ranard",
+        "Brandon C. Rayhaun",
+        "Zhou Shangnan"
+      ],
+      "published": "2019-08-07",
+      "journal_ref": "Quantum 4, 331 (2020)",
+      "doi": "10.22331/q-2020-09-24-331"
+    },
+    "2503.15611": {
+      "id": "2503.15611v2",
+      "title": "The category of anyon sectors for non-abelian quantum double models",
+      "authors": [
+        "Alex Bols",
+        "Mahdie Hamdan",
+        "Pieter Naaijkens",
+        "Siddharth Vadnerkar"
+      ],
+      "published": "2025-03-19",
+      "journal_ref": "Commun. Math. Phys. 407, 2 (2026)",
+      "doi": "10.1007/s00220-025-05492-2"
+    },
+    "2601.20956": {
+      "id": "2601.20956v2",
+      "title": "Universal Gates from Braiding and Fusing Anyons on Quantum Hardware",
+      "authors": [
+        "Chiu Fan Bowen Lo",
+        "Anasuya Lyons",
+        "Dan Gresh",
+        "Michael Mills",
+        "Peter E. Siegfried",
+        "Maxwell D. Urmey",
+        "Nathanan Tantivasadakarn",
+        "Henrik Dreyer",
+        "Ashvin Vishwanath",
+        "Ruben Verresen",
+        "Mohsin Iqbal"
+      ],
+      "published": "2026-01-28",
+      "journal_ref": "Nature 655, 591-597 (2026)",
+      "doi": "10.1038/s41586-026-10709-y"
+    },
+    "2511.21521": {
+      "id": "2511.21521v3",
+      "title": "Sector Theory of Levin-Wen Models I : Classification of Anyon Sectors",
+      "authors": [
+        "Alex Bols",
+        "Boris Kj\u00e6r"
+      ],
+      "published": "2025-11-26",
+      "journal_ref": "",
+      "doi": ""
+    }
+  },
+  "lo2601_verbatim": [
+    "p1: Universal Gates from Braiding and Fusing Anyons on Quantum Hardware",
+    "p1: 2Quantinuum, 303 S Technology Ct, Broomfield, CO 80021, USA",
+    "p1: of non-Abelian anyonic quasiparticles, whose braiding implements logical gates. This goes beyond",
+    "p1: Abelian topological order (TO) such as the toric code, as its anyons lack internal structure. However,",
+    "p1: the simplest non-Abelian generalizations of the toric code do not support universality via braiding",
+    "p1: alone. Here we demonstrate that such minimally non-Abelian TOs can be made universal by treating",
+    "p1: anyon fusion as a computational primitive. We prepare a 54-qubit TO wavefunction associated with",
+    "p1: the smallest non-Abelian group, S3, on Quantinuum\u2019s H2 quantum processor. This phase of matter",
+    "p1: exhibits cyclic anyon fusion rules, known to underpin universality, which we evidence by trapping a",
+    "p1: single non-Abelian anyon on the torus. We encode logical qutrits in the nonlocal fusion space of non-",
+    "p1: Abelian fluxes and, by combining an entangling braiding operation with anyon charge measurements,",
+    "p1: preparing a magic state. This work establishes S3 TO as simple enough to be prepared efficiently,",
+    "p1: theory [6\u20138] whose anyonic quasiparticles exhibit non-",
+    "p1: nal degrees of freedom of anyons [1, 17, 18], which re-",
+    "p1: quires non-Abelian anyons [19] and is minimally realized",
+    "p1: in quantum double models based on finite non-Abelian",
+    "p1: pare non-Abelian quantum double models [22\u201326] as well",
+    "p1: as their anyons [26\u201328], has prompted renewed theoreti-",
+    "p1: desirable due to being minimal non-Abelian generaliza-",
+    "p1: tions of the toric code, their braiding operations do not",
+    "p1: as Fibonacci TO where braid-only universality can be",
+    "p1: computation, however, anyon fusion and topological",
+    "p1: encoded in non-Abelian anyons [1, 18, 49]. This obser-",
+    "p1: ing non-Abelian topological phases, can it also be har-",
+    "p1: cyclic anyon fusion rules [50], like a \u00d7 \u00afa = a + \u00b7 \u00b7 \u00b7 , be-",
+    "p1: come universal when anyon fusion measurement is incor-",
+    "p1: Abelian group, S3 [20, 56\u201359].",
+    "p1: of a universal topological gate set based on the braiding",
+    "p1: and fusion of non-Abelian anyons in the scalable non-",
+    "p1: Abelian TO, in particular the S3 quantum double model",
+    "p1: This enables the S3 TO ground state as well as the re-",
+    "p1: alization of a single non-Abelian anyon on a torus [61],",
+    "p1: which we link to the cyclicity of the anyon fusion rules.",
+    "p1: nal states of non-Abelian C2-fluxes and demonstrate a",
+    "p1: plemented by coherent anyon braiding, (ii) measurement",
+    "p2: Figure 1. Topological order based on S3. (a) Symmetry group S3 = Z3 \u22caZ2 of an equilateral triangle, generated by rotation",
+    "p2: \u00b5 and reflection \u03c3. (b) Logical state encoded in the flux-neutral fusion space of a pair of C2 fluxes. (c) Anyon braiding together",
+    "p2: oriented edges hosting d = 6 qudits, composed of a qubit (solid circle) and a qutrit (solid triangle). The triangle direction",
+    "p2: specifies the edge orientation. Physically, each qubit is encoded in the hyperfine states of 171Yb+ ions. (e\u2013k) The stabilizers",
+    "p2: decompose into Pauli operators X, Z on qubits and generalized Pauli operators X, Z together with charge conjugation C on"
+  ],
+  "GozlanRobertoSamsonTetali14": {
+    "authors": [
+      "N. Gozlan",
+      "C. Roberto",
+      "P.-M. Samson",
+      "P. Tetali"
+    ],
+    "year": 2014,
+    "title": "Displacement convexity of entropy and related inequalities on graphs",
+    "journal": "Probab. Theory Relat. Fields 160, 47-94",
+    "doi": "10.1007/s00440-013-0523-y"
+  },
+  "KlartagLehec19": {
+    "authors": [
+      "B. Klartag",
+      "J. Lehec"
+    ],
+    "year": 2019,
+    "title": "Poisson processes and a log-concave Bernstein theorem",
+    "journal": "Studia Math. 247, 85-107",
+    "doi": "10.4064/sm180212-30-7"
+  }
+}

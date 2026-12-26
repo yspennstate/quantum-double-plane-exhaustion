@@ -1,0 +1,684 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{microtype}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calI}{\mathcal{I}}
+
+\title{Complete Ground-State Exhaustion, Thermal Screening, and Pinning Transitions in Non-Abelian Kitaev Quantum Doubles on the Plane}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish complete algebraic ground-state exhaustion, positive-temperature uniqueness, and sharp perturbation and pinning phase diagrams for Kitaev quantum double models $D(G)$ on the infinite square lattice for arbitrary finite groups $G$, including non-Abelian groups. Using a cofinal boundary-stabilizer algebra and one-layer annular identification, we prove that local energy minimization alone classifies every algebraic ground state into finite-defect trace-class densities across the irreducible anyon sectors without localization or cone-selection hypotheses. At every finite inverse temperature $\beta > 0$, we prove uniqueness of the KMS state with explicit exponential area screening. We establish the sharp separated-disk gap $2(m - 2\epsilon)$, an exact $D(S_3)$ two-flux dyon crossing, dressed spectral-flow exhaustion, periodic blocked hopping eliminating all charged ground states through gap closure, non-Abelian mixed $(1,2)$ pinning thresholds, a zero-row-cost continuum of inequivalent pure ground states, and exact two-pin binding and third-addition bounds with trapped-ion protocols.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Kitaev's quantum double models $D(G)$ on two-dimensional lattices provide the canonical algebraic framework for both Abelian and non-Abelian topological order, combining commuting local star and plaquette projectors with rich anyon fusion and braiding~\cite{CuiDingHan20,KomarLandonCardinal17}. In the infinite-volume operator-algebraic setting, the classification of superselection sectors has progressed from the Abelian toric code~\cite{ChaNaaijkensNachtergaele18} through complete categorical classifications of non-Abelian anyon sectors~\cite{BolsVadnerkar25,BolsHamdanNaaijkensVadnerkar26,BolsKjaer25} and two-dimensional Haag duality~\cite{OgataPerezGarcia25}. Yet the foundational \emph{exhaustion question}---posed explicitly in Bols, Hamdan, Naaijkens, and Vadnerkar~\cite{BolsHamdanNaaijkensVadnerkar26} and in the recent Abelian KMS classification of Polo Ojito and Prodan~\cite{PoloOjitoProdan26}---remained open for non-Abelian groups: does the local algebraic ground-state inequality $\omega(X^*[H,X]) \ge 0$ alone, without assuming translation invariance, finite-defect localization, or a cone selection criterion, force every plane ground state into the finite-defect anyon representations?
+
+A parallel set of open questions governs thermal and perturbed stability. While spectral-gap stability for frustration-free topologically ordered models has been established under weak local perturbations~\cite{BravyiHastingsMichalakis10,MichalakisPytel13,NachtergaeleSimsYoung21} and thermalization dynamics have been studied via tensor-network methods~\cite{LuciaPerezGarcia23}, quantitative screening rates for arbitrary non-Abelian KMS states, sharp perturbation radii on separated versus overlapping supports, and the fate of charged anyon ground states under weak dynamical hopping~\cite{NachtergaeleSherman20,BachmannNachtergaeleVadnerkar23} and impurity pinning~\cite{ApollaroPlastina06,DerzhkoRichter07} had not been classified rigorously on the infinite plane. Meanwhile, non-Abelian $D(S_3)$ topological order has now been realized experimentally on trapped-ion hardware, culminating in the $54$-qubit Quantinuum~H2 universal braiding-and-fusion demonstrations of Lo et al.~\cite{LoIqbal26} building on~\cite{IqbalTantivasadakarn24}.
+
+We resolve all of these questions with self-contained proofs. Section~\ref{sec:exhaustion} introduces the cofinal disk-boundary algebra $\calC_n$, establishes exact equivariant disk coordinates and the one-layer annular isometry, and proves complete non-Abelian plane ground-state exhaustion (Theorem~\ref{thm:exhaustion}). Section~\ref{sec:kms} derives the exact one-layer thermal trace recursion and proves uniqueness of the $(\tau, \beta)$-KMS state at every finite $\beta \ge 0$ with explicit exponential area screening (Theorem~\ref{thm:kms}). Section~\ref{sec:separated} establishes the optimal separated-disk stability bound $2(m - 2\epsilon)$ (Theorem~\ref{thm:separated}) and analyzes the non-Abelian $D(S_3)$ cycle-dyon crossing between one-star one-flux and two-flux channels (Theorem~\ref{thm:dyon}). Section~\ref{sec:dressed} extends exhaustion to overlapping form-bounded interactions and arbitrary weak quasi-local perturbations via Nachtergaele--Sims--Young spectral flow (Theorem~\ref{thm:dressed}), and constructs a periodic two-layer blocked-hopping perturbation eliminating every charged ground state while keeping the vacuum uniquely gapped through exact gap closure (Theorem~\ref{thm:hopping}).
+
+Section~\ref{sec:pinning} establishes exact pinning thresholds for single and sparse multi-row impurities, proving that every non-Abelian group loses its vacuum via a mixed $(1,2)$ channel strictly below the two-star prediction (Theorem~\ref{thm:pinning}), and constructs a zero-row-cost array exhibiting a transition between a unique gapless vacuum and a continuum of pairwise inequivalent pure ground states escaping all finite-defect densities (gapped whenever $\sup\{D_l : D_l < A\} < A$, Theorem~\ref{thm:zerorow}). Section~\ref{sec:twopin} determines the exact second-star binding criterion $v > 2/R + \delta_R(v)$ for two equal vertex pins on one row with two-sided quadratic error control and large-$R$ shift $\calI/R^2$ (Theorem~\ref{thm:twopin}), followed by the universal hard-core third-addition bound $E_s - E_{s-1} \ge E_3 - E_2 \ge \lambda_3$ removing all weight cutoffs and revealing a sharp $q = 2$ odd-sector parity transition (Theorem~\ref{thm:thirdadd}, Corollary~\ref{cor:planeclass}, Proposition~\ref{prop:finiterow}). Sections~\ref{sec:protocols}--\ref{sec:numerics} translate these theorems into concrete trapped-ion protocols matched verbatim to~\cite{LoIqbal26,IqbalTantivasadakarn24} and summarize our $50$-digit ARB, exact $1{,}296$-state disk, Verlinde Gibbs, circuit, and sparse-chamber verifications.
+
+\section{Cofinal boundary algebra and non-Abelian ground-state exhaustion}\label{sec:exhaustion}
+
+Orient horizontal and vertical edges of $\Z^2$ east and north, and attach $\ell^2(G)$ to each edge for a finite group $G$ of order $q = |G| \ge 2$. Let $\calA$ be the quasi-local $C^*$-algebra generated by the increasing union of full matrix algebras on finite edge subsets. Traversing an edge backward inverts its group label. \phantomsection\label{def:model}For each vertex $v$, the vertex gauge $U_v(g)$ multiplies outgoing labels on the left by $g$ and incoming labels on the right by $g^{-1}$. Define the commuting star and plaquette projectors and the local derivation $H$ by
+\begin{equation}\label{eq:model_H}
+\begin{aligned}
+A_v &= q^{-1}\sum_{g\in G} U_v(g), \qquad
+B_p = \one\{\text{ordered loop product around } p = 1\}, \\
+H &= \sum_v a_v(1 - A_v) + \sum_p b_p(1 - B_p),
+\end{aligned}
+\end{equation}
+with uniformly bounded positive check weights $0 < c \le a_v, b_p \le C < \infty$. Because all checks commute, $[H, X]$ is finite for every local $X \in \calA$, generating a strongly continuous one-parameter automorphism group $\tau_s$. A state $\omega$ on $\calA$ is an \emph{algebraic ground state} if
+\begin{equation}\label{eq:gs_ineq}
+\omega(X^*[H, X]) \ge 0 \qquad (\text{for every local } X \in \calA).
+\end{equation}
+
+Choose one representative $t$ per conjugacy class $[t]$ of $G$, let $Z_t = \{g \in G : gt = tg\}$ be its centralizer, and choose one representative $\rho$ per equivalence class of irreducible unitary representations $\widehat{Z}_t$. Write $r = (t, \rho)$ for the $\sum_{[t]} |\widehat{Z}_t|$ anyon sector labels. For finite sets $S$ of vertices and $T$ of faces with $s = |S|$, $k = |T|$, set $w(S, T) = \sum_{v\in S} a_v + \sum_{p\in T} b_p$, $W = \ell^2(G) \ominus \C\one$, and $F_k(t) = \{(h_1, \ldots, h_k) \in (G\setminus\{1\})^k : h_1\cdots h_k = t\}$ (empty product $1$). Under simultaneous conjugation on $F_k(t)$ and left translation on $W$, restricted to $Z_t$, define the defect multiplicity and sector infimum
+\begin{equation}\label{eq:sector_mult}
+d_r(s, k) = \dim\Hom_{Z_t}\!\big(\rho,\, W^{\otimes s} \otimes \ell^2(F_k(t))\big), \qquad
+E_r = \inf_{d_r(|S|, |T|) > 0} w(S, T).
+\end{equation}
+
+\begin{theorem}[Complete non-Abelian plane ground-state exhaustion]\label{thm:exhaustion}
+For every finite group $G$ of order $q \ge 2$ and uniformly bounded positive weights $0 < c \le a_v, b_p \le C$, there exist explicit pairwise inequivalent irreducible representations $\pi_r$ of $\calA$ on Hilbert spaces $\calH_r = \bigoplus_{S, T} \C^{d_r(|S|,|T|)}$ (orthogonal finite-defect decomposition) with diagonal implementing Hamiltonian $K_r$ having eigenvalue $w(S, T)$ on the $(S, T)$ summand, such that every state $\omega$ satisfying~\eqref{eq:gs_ineq} has the unique representation
+\begin{equation}\label{eq:density_rep}
+\omega(X) = \sum_r \Tr(D_r \pi_r(X)), \qquad
+D_r \ge 0, \quad \sum_r \Tr D_r = 1, \quad \ran D_r \subseteq \ker(K_r - E_r).
+\end{equation}
+Conversely, every choice of trace-class densities $D_r$ satisfying~\eqref{eq:density_rep} defines an algebraic ground state. An unattained sector infimum contributes no state; pure ground states are precisely unit rays in individual minimizing spaces $\ker(K_r - E_r)$; and there is a unique frustration-free ground state (the empty vacuum in $r = (1, 1)$). For constant weights $a, b > 0$, setting $m_r = \min\{k : d_r(0, k) > 0\} \in \Z_{\ge 0} \cup \{\infty\}$, one has $E_{(1,1)} = 0$, $E_{(t,1)} = b$ ($t \neq 1$), and for $\rho \neq 1$,
+\begin{equation}\label{eq:const_Er}
+E_r = \min\{a + b\one_{t \neq 1},\; b m_r\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1: Cofinal boundary-stabilizer algebra and disk coordinates.} Let $D_n = [-n, n]^2$ ($n \ge 1$) with strictly interior vertices $I_n$, enclosed faces $P_n$, perimeter vertices $L_n$, and disk Hamiltonian $H_n = \sum_{v \in I_n} a_v(1 - A_v) + \sum_{p \in P_n} b_p(1 - B_p)$. \phantomsection\label{def:Cn}Define $\calC_n$ as the subalgebra of operators on edges of $D_n$ that are diagonal in all perimeter edge labels and commute with the partial vertex gauges at $L_n$ restricted to edges inside $D_n$. Every edge of $D_n$ avoids $L_{n+1}$, so $\calA(D_n) \subset \calC_{n+1}$ and $\bigcup_n \calC_n$ is the full local algebra. Because external plaquettes meet $D_n$ solely along perimeter edges and boundary gauges factor into partial and exterior gauges,
+\begin{equation}\label{eq:exact_comm}
+[H, X] = [H_n, X], \qquad [H_{n+1} - H_n, X] = 0 \qquad (X \in \calC_n).
+\end{equation}
+
+Order the perimeter edges counterclockwise from a base vertex. Boundary gauges send perimeter labels $u_i \mapsto g_i u_i g_{i+1}^{-1}$, reducing any list to the canonical form $(1, \ldots, 1, t)$ with $t$ conjugate to the ordered product and stabilizer consisting of constant gauges $z \in Z_t$. Let $V_n(t)$ denote the Hilbert space of remaining interior edge labels at this canonical perimeter, carrying the unitary stabilizer action $R_n(z)$. Because a perimeter-diagonal operator commuting with boundary gauges is determined uniquely by its value on each canonical list commuting with $Z_t$, Schur's lemma yields the block decomposition
+\begin{equation}\label{eq:Cn_decomp}
+\calC_n \simeq \bigoplus_{[t]} \End_{Z_t} V_n(t) \simeq \bigoplus_r \End M_{n,r}, \qquad
+M_{n,r} = \Hom_{Z_t}(\rho, V_n(t)),
+\end{equation}
+with intertwiner-projection trace formula for any $Z_t$-commuting operator $Y$ on $V_n(t)$:
+\begin{equation}\label{eq:char_trace}
+\Tr_{M_{n,r}} Y = |Z_t|^{-1}\sum_{z \in Z_t} \overline{\chi_\rho(z)} \Tr_{V_n(t)}(R_n(z) Y).
+\end{equation}
+
+Choose a spanning tree consisting of the perimeter minus its last edge together with the northward edge from each interior vertex to the next vertex (attaching vertical chains to the top perimeter). Let $x_v$ be the ordered tree transport from the base perimeter vertex to $v$ ($x_v = 1$ on $L_n$), and normalize every off-tree edge $u \to v$ of label $l$ to $x_u l x_v^{-1}$. All interior $x_v$'s and unprescribed off-tree normalized labels are free independent $G$-valued coordinates, under which an interior gauge at $v$ acts solely by $x_v \mapsto x_v g^{-1}$, while constant $z \in Z_t$ sends $x_v \mapsto z x_v$ and conjugates every normalized off-tree label. The dual of the off-tree edges is a rooted tree (vertical columns joined along the bottom row and connected across the last perimeter edge to the exterior). Starting each face loop $h_p$ right after its parent dual edge gives $h_p = y_{p_1}^{-1}\cdots y_{p_j}^{-1} y_p$, so recursive elimination expresses $t$ as the ordered product of all face holonomies $h_p$ and reconstructs every off-tree label uniquely, yielding the $Z_t$-equivariant isomorphism
+\[
+V_n(t) \simeq \ell^2(G)^{\otimes |I_n|} \otimes \ell^2\!\Big\{(h_p)_{p\in P_n} : \prod\nolimits^{\mathrm{ordered}} h_p = t\Big\},
+\]
+in which $A_v$ projects its vertex factor onto constants and $B_p$ tests $h_p = 1$. Deleting satisfied checks gives $d_r(s, k)$ on every disk, including defects adjacent to the perimeter. For $\rho \neq 1$, $W|_{Z_t}$ contains $\rho$ (one left $Z_t$-orbit is regular), so one failed star (plus one flux $t$ if $t \neq 1$) realizes every sector with block minimum $e_{n,r} \le 2C$, giving~\eqref{eq:const_Er} for constant weights (and by keeping first occurrences of distinct entries in any realizing tuple plus one correction, testing $k \le q$ suffices for $m_r$).
+
+\textbf{Step 2: Exact one-layer annular isometry.} Let $Q_n \in \calC_{n+1}$ project onto satisfaction of all checks newly enclosed between $D_n$ and $D_{n+1}$. We prove the joint $Z_t$- and $\calC_n$-equivariant identification
+\begin{equation}\label{eq:one_layer}
+Q_n V_{n+1}(t) \simeq V_n(t).
+\end{equation}
+List the outward radial spokes from $L_n$ to $L_{n+1}$ cyclically (one per side vertex, two per corner), starting on a straight side with canonical outer cut $c_i = 1$ except $c_{\mathrm{last}} = t$. Each consecutive pair of spokes $r_i, r_{i+1}$ bounds one new face with outer segment $c_i$ and inner step $d_i$ ($d_i = 1$ at repeated corners). Use the old perimeter gauge to normalize the first spoke at each $v \in L_n$ to $1$ while transforming the interior configuration accordingly, keeping the inverse of the original first spoke as a free coordinate $x_v$. Old gauges act by $x_v \mapsto x_v g^{-1}$, constant outer $z \in Z_t$ acts by $x_v \mapsto z x_v$, induces constant inner gauge $z$, and conjugates extra corner spokes, while $\calC_n$ acts solely on the normalized inner fiber. The $8n+4$ shell face products $f_i = r_i c_i r_{i+1}^{-1} d_i^{-1}$ are free: at each duplicate corner ($d_i = 1$) we solve $r_{i+1} = f_i^{-1} r_i c_i$, and otherwise $d_i = f_i^{-1} r_i c_i r_{i+1}^{-1}$, expressing the old perimeter product directly as
+\begin{equation}\label{eq:corner_prod}
+u = \Big(\prod\nolimits^\star f_i^{-1}\Big) t,
+\end{equation}
+where $\prod^\star$ swaps the two consecutive factors at each duplicate corner. Imposing $Q_n$ fixes all $8n$ first-spoke coordinates to normalized constants and sets every $f_i = 1$, forcing $u = t$ with no remaining extra spoke coordinates and proving~\eqref{eq:one_layer}. By~\eqref{eq:Cn_decomp}, this gives isometries $J_{n,r} : M_{n,r} \to M_{n+1,r}$ onto the $Q_n$-range on which $X \in \calC_n$ acts strictly as its $r$-block with multiplicity one.
+
+\textbf{Step 3: Plane representations, necessity, and sufficiency.} Completing the inductive limit via $J_{n,r}$ yields $\calH_r = \bigoplus_{S,T} \C^{d_r(|S|,|T|)}$, representations $\pi_r$ of $\calA$, and diagonal Hamiltonians $K_r$. Because $P_{n,r}\calH_r$ is precisely the joint kernel of all checks outside $D_n$, any bounded intertwiner between $\pi_r$ and $\pi_{r'}$ maps $P_{n,r}\calH_r$ into $P_{n,r'}\calH_{r'}$ and intertwines the full matrix algebra $\calC_n$, forcing it to vanish for $r \neq r'$ and to be scalar for $r = r'$; thus the $\pi_r$ are pairwise inequivalent and irreducible.
+
+Now let $\omega$ satisfy~\eqref{eq:gs_ineq}. On $\calC_n$, $\omega$ is represented by positive matrices $D_{n,r}$ with $\sum_r \Tr D_{n,r} = 1$. Taking $X = |i\rangle\langle j| \in \End M_{n,r}$ from an energy-$w_j$ eigenvector to a minimizing energy-$e_{n,r}$ eigenvector in~\eqref{eq:gs_ineq} and using~\eqref{eq:exact_comm} gives $(e_{n,r} - w_j)(D_{n,r})_{jj} \ge 0$, so every diagonal (and by $2\times 2$ positivity every row and column) above $e_{n,r}$ vanishes. Since $e_{n,r} \le 2C$, this forces the uniform global defect-energy bound
+\begin{equation}\label{eq:unif_energy}
+0 \le \omega(H_n) \le 2C \qquad (\forall n \ge 1).
+\end{equation}
+For $l > n$, set $Q_{n,l} = \prod_{j=n}^{l-1} Q_j$. Splitting $D_{l,r}$ into $Q_{n,l}$ and $1 - Q_{n,l}$ using multiplicity-one identification~\eqref{eq:one_layer} yields
+\begin{equation}\label{eq:compress_tail}
+D_{n,r} \ge P_{n,r} D_{l,r} P_{n,r}, \qquad
+\sum_r \Tr(D_{n,r} - P_{n,r} D_{l,r} P_{n,r}) = \omega(1 - Q_{n,l}) \le c^{-1}\omega(H_l - H_n).
+\end{equation}
+By~\eqref{eq:unif_energy}, $\varepsilon_n = c^{-1}(\sup_l \omega(H_l) - \omega(H_n)) \to 0$. As $l \to \infty$, the decreasing positive operators $P_{n,r} D_{l,r} P_{n,r}$ converge to compatible positive operators $D_r^{(n)}$ of total trace in $[1 - \varepsilon_n, 1]$, defining trace-class operators $D_r \ge 0$ on $\calH_r$ with $\sum_r \Tr D_r = 1$ (via Gram factorization and rank-one expansion). Any pattern of energy $w > E_r$ exceeds $e_{l,r}$ for large $l$, so its diagonal and row vanish in $D_r$, yielding $\ran D_r \subseteq \ker(K_r - E_r)$. Evaluating any $X \in \calC_n$ at $m \ge n$ and replacing $D_{m,r}$ by $D_r^{(m)}$ incurs error at most $\varepsilon_m \|X\|$, proving~\eqref{eq:density_rep} as $m \to \infty$.
+
+Conversely, every finite compression of a minimizing density in~\eqref{eq:density_rep} is supported on energy $E_r = e_{m,r}$ in $\calC_m$ and satisfies~\eqref{eq:gs_ineq} by trace-norm convergence. Uniqueness follows by recovering any $Y \in \End M_{n,r}$ via $\lim_{l\to\infty}\omega(Y Q_{n,l}) = \Tr(P_{n,r} D_r P_{n,r} Y)$, because $Q_{n,l} \downarrow P_{n,r'}$ strongly in every $\pi_{r'}$. Finally, any convex decomposition of $\omega$ in the full state space preserves support on finite-block minima and therefore stays inside the ground-state face, proving that extreme (pure) ground states are exactly rank-one projections onto unit vectors in individual $\ker(K_r - E_r)$.
+\end{proof}
+
+\section{Positive-temperature KMS uniqueness and exponential area screening}\label{sec:kms}
+
+\begin{theorem}[Thermal uniqueness and exponential area screening]\label{thm:kms}
+Under Theorem~\ref{thm:exhaustion}, for every finite inverse temperature $\beta \ge 0$ there exists a unique $(\tau, \beta)$-KMS state $\omega_\beta$ on $\calA$. Its restriction to $\calC_n$ is the normalized full-disk Gibbs trace $\tau_n$ of $H_n$ over all edges of $D_n$. Quantitatively, setting $l(d) = (1 - e^{-\beta d})/(1 + (q-1)e^{-\beta d})$, $A_{m,n} = \prod_{v \in I_n\setminus I_m} l(a_v)$, and $B_{m,n} = \prod_{p \in P_n\setminus P_m} l(b_p)$, for any $X \in \calC_m$ the expectation in any normalized single-block Gibbs state of $\calC_n$ ($n > m$) differs from $\omega_\beta(X)$ by at most
+\begin{equation}\label{eq:kms_screen}
+\frac{2\eta}{1 - \eta}\|X\|, \qquad \eta = (q - 1) B_{m,n} + q(q - 1) A_{m,n},
+\end{equation}
+whenever $\eta < 1$. Because $l(C) < 1$ and $|I_n \setminus I_m|, |P_n \setminus P_m| \asymp n^2 - m^2$, boundary effects decay exponentially in the added shell area. As $\beta \to \infty$, $\omega_\beta$ converges locally to the unique frustration-free vacuum state.
+\end{theorem}
+
+\begin{proof}
+Set $D_{\mathrm{g}}(d) = 1 + (q-1)e^{-\beta d}$ and $N_n = \prod_{v\in I_n} D_{\mathrm{g}}(a_v) \prod_{p\in P_n} D_{\mathrm{g}}(b_p)$. For commuting $t, z \in G$, define the normalized twisted trace $T_n(t, z; X) = N_n^{-1} \Tr_{V_n(t)}(R_n(z) e^{-\beta H_n} X)$. Summing over all $t \in G$ gives $\tau_n(X) = \sum_{t\in G} T_n(t, 1; X)$ with $\tau_n(1) = 1$ (since $q^{|L_n|-1}$ perimeter lists map to each canonical product), and $|T_n(t, z; X)| \le T_n(t, 1; 1)\|X\|$.
+
+Passing from layer $j$ to $j+1$ in the annular coordinates of Step~2 of Theorem~\ref{thm:exhaustion} for $X \in \calC_j$, each old perimeter star factor $P + e^{-\beta a_v}(1 - P)$ traced against left translation by $z$ contributes normalized factor $l_z(a_v)$ ($l_1 = 1$, $l_z = l$ for $z \neq 1$). On the shell faces, conjugation by $z$ preserves $X$ and the Gibbs weights, so only $Z_z$-valued shell lists $(f_i)$ contribute to the trace; for every such list the inner perimeter labels commute with $z$ and gauge reduction stays inside $Z_z$, yielding the exact one-layer thermal recursion
+\begin{equation}\label{eq:kms_rec}
+T_{j+1}(t, z; X) = \Big(\prod_{v\in L_j} l_z(a_v)\Big) \sum_{f_i \in Z_z} \Big(\prod_i p_{b_i}(f_i)\Big) T_j\!\Big(\Big(\prod\nolimits^\star f_i^{-1}\Big) t,\, z;\, X\Big),
+\end{equation}
+where $p_d(h) = e^{-\beta d \one_{h \neq 1}}/D_{\mathrm{g}}(d)$. At $z = 1$, each $p_d = l(d)\delta_1 + (1 - l(d))\mathrm{Unif}(G)$; a single uniform factor makes the ordered product uniform by bijectivity of group translation, so summing over $t$ gives $\tau_{j+1}|_{\calC_j} = \tau_j$ and iterating yields $T_n(t, 1; X) = \tau_m(X)/q + B_{m,n}(T_m(t, 1; X) - \tau_m(X)/q)$. For $z \neq 1$, the restricted face probabilities sum to at most $1$, giving $|T_n(t, z; X)| \le A_{m,n}\|X\|$. Dividing the character sum~\eqref{eq:char_trace} by $\dim\rho / q$ after normalizing by $N_n$, the $z = 1$ term differs from $\tau_m(X)$ by at most $(q-1)B_{m,n}\|X\|$ while all $z \neq 1$ terms contribute at most $q(q-1)A_{m,n}\|X\|$; dividing by the $X = 1$ denominator proves~\eqref{eq:kms_screen}.
+
+For any $(\tau, \beta)$-KMS state, the analytic strip condition on local observables reduces to the algebraic KMS identity $\omega(X \tau_{i\beta}(Y)) = \omega(YX)$ on each invariant subalgebra $\calC_n$ (using Schwarz reflection across the real axis and Phragm\'en--Lindel\"of approximation on rectangles for general $X, Y \in \calA$). On each matrix block $\End M_{n,r}$, $e^{-\beta H_n} Y e^{\beta H_n} D = DY$ for all $Y$ forces $D \propto e^{-\beta H_n}$, so $\omega|_{\calC_n}$ is a convex combination of normalized single-block Gibbs traces. Sending $n \to \infty$ in~\eqref{eq:kms_screen} forces $\omega|_{\calC_m} = \tau_m$ uniquely. As $\beta \to \infty$, each individual defect probability $(q-1)e^{-\beta d}/D_{\mathrm{g}}(d) \to 0$, concentrating $\tau_n$ onto the one-dimensional zero-defect subspace.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_kms_screening_and_dyon_multiplicity.pdf}
+\caption{Thermal area screening and non-Abelian dyon multiplicity in $D(S_3)$ (Theorems~\ref{thm:exhaustion} and~\ref{thm:kms}). (a)~Exact maximum total-variation distance across all $8$ outer Gibbs boundary blocks on a side-$3$ inner disk wrapped by $L$ concentric shells at $\beta = 2, 3, 4$ (computed via the exact Verlinde Gibbs convolution, verified to $2.50\times 10^{-16}$). (b)~Scaled minimizing multiplicity at the $D(S_3)$ cycle-dyon crossing ($a = b$), separating the $(1,1)$ and $(0,2)$ channels and converging to $5/2$.}
+\label{fig:kms_dyon}
+\end{figure}
+
+\section{Sharp separated-disk stability and the $D(S_3)$ dyon crossing}\label{sec:separated}
+
+\begin{theorem}[Sharp separated-disk gap and radius]\label{thm:separated}
+Let $a, b > 0$ be constant and $m = \min(a, b)$. On $\Z^2$, let $\{D\}$ be a locally finite collection of vertex-disjoint translates of square disks of uniformly bounded side length, and in each disk $D$ add any self-adjoint $V_D \in \calC_D$ with $\|V_D\| \le \epsilon$ (requiring no commutation with disk checks). For every $0 \le \epsilon < m/2$, a pure perturbed vacuum ground state exists on $\calA$ whose implementing Hamiltonian has spectral gap at least
+\begin{equation}\label{eq:sep_gap}
+\Delta_{\mathrm{sep}} \ge 2(m - 2\epsilon).
+\end{equation}
+Both the bound~\eqref{eq:sep_gap} and the open radius $\epsilon < m/2$ are sharp for this class. On any square torus hosting embedded vertex-disjoint disks, the ground-space dimension is unchanged and the gap is at least $m - 2\epsilon$ uniformly in volume.
+\end{theorem}
+
+\begin{proof}
+Within each matrix block of $\calC_D$, Weyl's min--max comparison shifts sorted eigenvalues of $H_D + V_D$ by at most $\epsilon$ from those of $H_D$. Pick a block unitary $U_D \in \calC_D$ mapping a jointly check-diagonal sorted eigenbasis of $H_D$ to that of $H_D + V_D$, and let $\mu_D$ ($|\mu_D| \le \epsilon$) be the lowest perturbed eigenvalue in the trivial block. Because the unperturbed disk kernel is one-dimensional and every positive eigenvalue $w$ satisfies $w \ge m$, we have $w - 2\epsilon \ge (1 - 2\epsilon/m)w$, giving
+\[
+H'_D = U_D^*(H_D + V_D)U_D - \mu_D \ge (1 - 2\epsilon/m) H_D
+\]
+with $H'_D$ commuting with all checks in $D$ and vanishing identically on the unperturbed disk kernel. By~\eqref{eq:exact_comm} and vertex disjointness, distinct $U_D$ commute with each other and with all exterior checks, defining a quasi-local automorphism $\alpha_U(X) = U^* X U$ on $\calA$ (acting locally by finitely many disks). Composing the unperturbed vacuum with $\alpha_U$ yields a pure state whose implementing operator in $\calH_{(1,1)}$ reduces every finite-defect pattern subspace and dominates $(1 - 2\epsilon/m) K_{(1,1)}$. Because $F_1(1) = \varnothing$ and $W^G = 0$, every nonempty vacuum pattern has at least two defects (cost $\ge 2m$), proving~\eqref{eq:sep_gap} and the ground-state inequality~\eqref{eq:gs_ineq}. On a torus, summing over all disks and untouched checks preserves the exact kernel dimension with gap $\ge m - 2\epsilon$.
+
+For sharpness, choose $V_D = \epsilon(2 P_D - 1)$ on infinitely many separated disks ($P_D$ the disk kernel projection), discounting every occupied disk by $2\epsilon$. Because $F_2(1)$ contains inverse pairs (constant sum $G$-invariant) and $\sum_i e_i \otimes e_i \in W^{\otimes 2}$ is $G$-invariant, a pair occupying two separated disks has exact energy $2(m - 2\epsilon)$. Setting $\epsilon_j = (m/2)(1 - 1/j)$ on disk $j \ge 2$ yields strictly positive energy on every nonempty pattern while pairs arbitrarily far out approach energy $0$, proving optimality of $\epsilon < m/2$.
+\end{proof}
+
+We now specialize to the smallest non-Abelian group $G = S_3 = \langle r, s \mid r^3 = s^2 = 1,\, srs = r^{-1}\rangle$ ($q = 6$), which has three conjugacy classes ($[1], [r], [s]$) and eight irreducible anyon sectors of dimensions $1, 1, 2, 2, 2, 2, 3, 3$ ($\sum d_r^2 = 36$).
+
+\begin{theorem}[Non-Abelian $D(S_3)$ two-flux dyon crossing]\label{thm:dyon}
+In $D(S_3)$ with constant weights $a, b > 0$, consider either nontrivial cycle-dyon sector $r = (r, \omega^{\pm 1})$ ($\omega = e^{2\pi i/3}$). Its sector infimum is $E_r = \min(a + b, 2b)$, realized by defect counts $(1, 1)$ (multiplicity $d_r(1, 1) = 2$) and $(0, 2)$ (multiplicity $d_r(0, 2) = 1$, spanned by the $\omega^{\pm 1}$-eigenline of the three conjugate transposition pairs $(x, x^{-1}r)$). At $a = b$, the minimizing dimension on $D_n$ ($|I_n| = (2n-1)^2$, $|P_n| = 4n^2$) is $2|I_n||P_n| + \binom{|P_n|}{2} \sim \frac{5}{2}|P_n|^2$, and the defect content switches discontinuously across $a = b$ even though the vacuum gap stays $2\min(a, b)$. Inside $D_1$, choosing unit vectors $u$ (type $(1,1)$) and $v$ (type $(0,2)$) in the cycle-dyon block defines a disk observable $V = g(|u\rangle\langle v| + |v\rangle\langle u|) \in \calC_1$ ($\|V\| = |g|$) whose invariant plane subspace has exact Hamiltonian and conversion probability
+\begin{equation}\label{eq:dyon_mix}
+H_{\mathrm{dyon}} = \begin{pmatrix} a + b & g \\ g & 2b \end{pmatrix}, \qquad
+\Omega = \sqrt{(a - b)^2 + 4g^2}, \qquad
+P_{u \to v}(\tau) = \frac{4g^2}{\Omega^2}\sin^2\!\Big(\frac{\Omega\tau}{2}\Big).
+\end{equation}
+For every $g \neq 0$, the lower eigenray of $H_{\mathrm{dyon}}$ is the unique minimizing ground state in sector $r$ on the infinite plane.
+\end{theorem}
+
+\begin{proof}
+In $S_3$, $Z_r = \langle r\rangle$. For $k = 1$, the sole tuple $(r)$ is fixed by $Z_r$, so $d_r(0, 1) = 0$; for $s = 1, k = 1$, $W$ has character $\chi_W(1) = 5, \chi_W(r) = \chi_W(r^2) = -1$, giving $d_r(1, 1) = \frac{1}{3}(5 - \omega^2 - \omega) = 2$ by~\eqref{eq:char_trace}. For $s = 0, k = 2$, $F_2(r)$ consists of the fixed pair $(r^2, r^2)$ and the free $Z_r$-orbit of three transposition pairs $(s, sr^2), (sr, s), (sr^2, sr)$, yielding $d_r(0, 2) = \frac{1}{3}(4 + \omega^2 + \omega) = 1$. Thus~\eqref{eq:const_Er} gives $E_r = \min(a + b, 2b)$ and the stated disk dimension $2|I_n||P_n| + \binom{|P_n|}{2}$. By~\eqref{eq:Cn_decomp}, $V \in \calC_1$ commutes with all exterior checks~\eqref{eq:exact_comm}, so empty-shell extension of $\mathrm{span}\{u, v\}$ is strictly invariant with matrix~\eqref{eq:dyon_mix}. On the orthogonal complement inside $D_1$, $V = 0$ and the energy is at least $\min(a + b, 2b)$, while any exterior defect adds at least $m$ to the mixed-block bottom $\frac{1}{2}(a + 3b - \Omega) < \min(a + b, 2b)$; thus the lower eigenray uniquely minimizes the sector energy and gives the unique ground state in sector $r$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_dyon_crossing_and_ramsey_protocol.pdf}
+\caption{$D(S_3)$ cycle-dyon avoided crossing and $6$-qubit Ramsey protocol (Theorem~\ref{thm:dyon}). (a)~Bare $(1,1)$ and $(0,2)$ branches versus exact mixed eigenbranches at coupling $g = 0.08b$. (b)~Full $64$-dimensional $6$-qubit Ramsey return probability at $b\tau = 4$ (matching $\cos^2((a-b)\tau/2)$ to $4.44\times 10^{-16}$) with Quantinuum~H2 $2{,}048$-shot noise-model forecasts ($10$ two-qubit entanglers, fidelity $0.9982$).}
+\label{fig:dyon_ramsey}
+\end{figure}
+
+\section{Overlapping perturbations, spectral flow, and blocked hopping}\label{sec:dressed}
+
+We now move beyond vertex-disjoint supports. Consider a locally finite family of self-adjoint interactions $V_d \in \calC_{D_d}$ supported on square disks $D_d$ with enclosed check set $J_d$ and failure projections $N_i \in \{1 - A_v, 1 - B_p\}$ ($w_i \in [c, C]$), satisfying $V_d P_{D_d} = 0$ (killing the disk kernel) and the local form bound
+\begin{equation}\label{eq:form_bound}
+-l_d \sum_{i \in J_d} N_i \le V_d \le u_d \sum_{i \in J_d} N_i, \qquad
+\lambda_- = \sup_i \frac{1}{w_i}\sum_{d : i \in J_d} l_d < 1, \qquad
+\lambda_+ = \sup_i \frac{1}{w_i}\sum_{d : i \in J_d} u_d < \infty,
+\end{equation}
+together with the uniform radius-moment bound that the sum of operator norms of terms at any one center and integer radius $R_d \ge 1$ is bounded by $f(R_d)$ with $\sum_{R_d \ge 1} R_d^2 f(R_d) < \infty$.
+
+\begin{theorem}[Form-bounded and dressed spectral-flow exhaustion]\label{thm:dressed}
+\begin{enumerate}
+\item \emph{(Overlapping form-bound exhaustion)} Under~\eqref{eq:form_bound}, on each sector $\calH_r$ the shifted form $H' = K_r + \sum_d \pi_r(V_d)$ defines a self-adjoint operator with finite-pattern form core, bounded below by $(1 - \lambda_-) K_r$ and above by $(1 + \lambda_+) K_r$. Every algebraic ground state $\omega$ of $H + \sum_d V_d$ has the unique density representation~\eqref{eq:density_rep} with $\ran D_r \subseteq \ker(H'_r - E'_r)$ ($E'_r = \inf\sigma(H'_r)$) and global energy bound $\sup_n \omega(H_n) \le 2C(1 + \lambda_+)/(1 - \lambda_-)$. Conversely, every such density defines a ground state.
+\item \emph{(Arbitrary weak quasi-local perturbations)} Group east and north edges at each $x \in \Z^2$ into one site, and let $\Phi(x, j)$ be self-adjoint on the site ball of radius $j \ge 1$ around $x$ with $\|\Phi(x, j)\| \le M e^{-a_0 j^\theta}$ ($a_0 > 0, 0 < \theta \le 1$). For all sufficiently small real $s$, there exist a state-independent quasi-local automorphism $\alpha$ of $\calA$ and an interaction $V = \sum_{x, j} V_{xj}$ satisfying~\eqref{eq:form_bound} with $\lambda_\pm \le B|s|$ such that the complete set of algebraic ground states of $H + s\Phi$ is
+\begin{equation}\label{eq:dressed_rep}
+\omega(X) = \sum_r \Tr\big(D_r \pi_r(\alpha(X))\big), \qquad
+\sup_n \omega(\alpha^{-1}(H_n)) \le 2C\frac{1 + B|s|}{1 - B|s|},
+\end{equation}
+where the $D_r$ are precisely the minimizing densities of part~(1) for $H + V$. In particular, at most $\sum_{[t]} |\widehat{Z}_t|$ equivalence classes of pure ground states occur.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (1).} On a disk $D_n$, pick a unit trial $v_r$ in each block of unperturbed energy $\le 2C$ near the origin (extended by~\eqref{eq:one_layer}) and orthonormal bases $\{j\}$ per block, forming the unital positive block-reset map $\mathcal{R}_n(Y) = \sum_{r, j} X_{rj}^* Y X_{rj}$ ($X_{rj} = |v_r\rangle\langle j| \in \calC_n$), which fixes all exterior checks by~\eqref{eq:exact_comm}. Summing~\eqref{eq:gs_ineq} over all $X_{rj}$ for the collection $F_n$ of all disks $D_d$ intersecting $D_n$ (whose norms sum finitely by $\sum R_d^2 f(R_d) < \infty$) yields
+\begin{equation}\label{eq:reset_bdry}
+\omega\!\Big(H_n + \sum_{d \in F_n} V_d\Big) \le \omega\!\Big(\mathcal{R}_n\Big(H_n + \sum_{d \in F_n} V_d\Big)\Big).
+\end{equation}
+The nondecreasing disk energies $E(n) = \omega(H_n)$ satisfy $E(n) = O(n^2)$ by counting checks in $D_n$. Choosing $\delta > 0$ small enough that $\kappa(1 + 2\delta)^2 < 1$ with $\kappa = (\lambda_- + \lambda_+)/(1 + \lambda_+) < 1$, put $N = \lceil (1 + \delta) n \rceil$. For large $n$, every disk in $F_n$ of radius $R_d \le \delta n/4$ has all its checks $J_d$ inside $D_N$, whereas larger disks in $F_n$ have total norm bounded by $L_n = \sum_{R_d > \delta n/4} (2n + 2R_d + 1)^2 f(R_d) \to 0$ (since $n < 4 R_d/\delta$ and $\sum R_d^2 f(R_d) < \infty$). Applying~\eqref{eq:form_bound} on both sides of~\eqref{eq:reset_bdry} (keeping exterior expectations unchanged under $\mathcal{R}_n$ even for entangled states) bounds the left side below by $E(n) - \lambda_- E(N) - L_n$ and the right side above by $2C(1 + \lambda_+) + \lambda_+(E(N) - E(n)) + L_n$. Rearranging gives
+\[
+E(n) \le 2C + \kappa E(N) + \frac{2 L_n}{1 + \lambda_+}.
+\]
+Because $N \le (1 + 2\delta) n$ for large $n$, $\kappa(1 + 2\delta)^2 < 1$, $E(j) = O(j^2)$, and $L_n \to 0$, iterating this contraction yields a finite limit $\sup_n E(n) < \infty$; passing to the limit gives $\sup_n E(n) \le 2C/(1 - \kappa) = 2C(1 + \lambda_+)/(1 - \lambda_-)$, forcing the exterior check tail $\omega(1 - Q_{n,l}) \to 0$ in~\eqref{eq:compress_tail}. Thus every ground state recovers unique trace-class densities $D_r$ on $\calH_r$. Because $H'_r$ is form-equivalent to $K_r$ on the finite-pattern form core, a second block reset comparing $D_r$ against arbitrary finite-level trial vectors forces $\ran D_r \subseteq \ker(H'_r - E'_r)$; conversely, every such density satisfies~\eqref{eq:gs_ineq} by form-core approximation, with uniqueness and purity following from $Y Q_{n,l}$ recovery as in Theorem~\ref{thm:exhaustion}.
+
+\textbf{Part (2).} Taking $s \ge 0$ without loss of generality, the grouped check terms $h_x$ have norm $\le 2C$, site radius $1$, vacuum gap $\ge 2c$, and exact local topological quantum order (by~\eqref{eq:Cn_decomp} and~\eqref{eq:one_layer}, compression of any observable on a radius-$j$ site ball to the radius-$(j+2)$ edge-disk kernel gives its vacuum expectation times the projection). Thus Assumptions~2.1--2.4 and 2.6 of Nachtergaele, Sims, and Young~\cite{NachtergaeleSimsYoung21} hold (with positive-radius growth convention and $0 < a_1 < a_0 / 2^\theta$ for pair distances in balls). For each finite truncation $\Lambda$, Theorems~2.8 and~4.2 of~\cite{NachtergaeleSimsYoung21} supply a uniform gap interval, quasi-local unitaries $U_\Lambda \in \calA$ implementing $\alpha_\Lambda(X) = U_\Lambda^* X U_\Lambda$ with super-polynomially decaying disjoint commutators, and self-adjoint ball terms $F^\Lambda_{xj}$ ($\|F^\Lambda_{xj}\| \le s g(j)$ with every polynomial moment of $g$ finite uniformly in $\Lambda$) such that $\pi_0(U_\Lambda)^* K_\Lambda \pi_0(U_\Lambda) = K_0 + \sum_{x, j} \pi_0(F^\Lambda_{xj})$ on local vacuum vectors, where $\sum_j F^\Lambda_{xj}$ commutes with the vacuum projection.
+
+Center each $F^\Lambda_{xj}$ by its vacuum expectation, write $\Sigma_j = \sum_{k=1}^j F^\Lambda_{xk}$, and let $\mathcal{P}_j$ be the radius-$(j+2)$ edge-disk kernel projection. Exact compression gives $\|\Sigma_j \mathcal{P}_j\| \le 2s \sum_{k > j} g(k)$. Setting $T_j = (1 - \mathcal{P}_j) \Sigma_j (1 - \mathcal{P}_j)$ ($T_0 = 0$) and $V^\Lambda_{xj} = T_j - T_{j-1}$ yields disk-kernel-killing terms in $\calC_{j+2}$ obeying $\|V^\Lambda_{xj}\| \le s b(j)$ ($b(j) = 10\sum_{k\ge j} g(k)$) and telescoping to the centered sum. Because any check belongs to at most $(2j+7)^2$ such disks at radius $j$,~\eqref{eq:form_bound} holds with $B = c^{-1}\sum_{j\ge 1} (2j+7)^2 b(j) < \infty$ and $\lambda_\pm \le B|s| < 1$. Moreover, on local and rapidly approximable observables, $\Delta_\Lambda(\alpha_\Lambda X) = \alpha_\Lambda(\delta_\Lambda X)$ holds by closed-graph domain preservation of $K_0$. Extracting a diagonal norm-convergent subsequence along expanding squares yields inverse automorphisms $\alpha, \alpha^{-1}$ of $\calA$ and limiting terms $V_{xj}$ obeying~\eqref{eq:form_bound} and $\Delta(\alpha X) = \alpha(\delta X)$, so $\omega$ is a ground state of $H + s\Phi$ if and only if $\omega \circ \alpha^{-1}$ is a ground state of $H + V$. Applying part~(1) proves~\eqref{eq:dressed_rep}.
+\end{proof}
+
+We now show that even arbitrarily weak periodic hopping removes every charged ground state while preserving the vacuum gap up to the exact sharp two-layer threshold $m/4$.
+
+\begin{theorem}[Periodic blocked hopping eliminating all charged ground states]\label{thm:hopping}
+Let $a, b > 0$ be constant and $m = \min(a, b)$. For every finite group $G$ of order $q \ge 2$, there exists a periodic interaction in the two-layer disk class of Theorem~\ref{thm:dressed}(1), with operator norm $\epsilon$ per disk, such that:
+\begin{enumerate}
+\item For every $0 < \epsilon < m/4$, the unperturbed empty vacuum is the \emph{unique} algebraic ground state on $\calA$. Every sector infimum is given by~\eqref{eq:const_Er} with reduced weights $A = a - 4\epsilon$ and $B = b - 4\epsilon$, no nontrivial sector attains its infimum, and the vacuum gap is exactly $2(m - 4\epsilon)$.
+\item At criticality $\epsilon = m/4$, the empty vacuum remains the unique algebraic ground state on $\calA$ (even without a finite-defect assumption), with zero gap above its one-dimensional kernel.
+\item For $\epsilon > m/4$, the empty vacuum fails~\eqref{eq:gs_ineq}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $(j, k) \in \Z^2$, mark the vertex $(4j, 8k)$ and the face with southwest corner $(4j, 8k)$ as station $(j, k)$. Connect adjacent horizontal stations $(j, k), (j+1, k)$ by a bond $d$ inside the radius-$3$ disk centered at $(4j+2, 8k)$; the two parities of $j$ form two vertex-disjoint disk layers. On each bond $d$, for each species $\mathrm{sp} \in \{e, f\}$ (star or face), let $L_d^{\mathrm{sp}}, R_d^{\mathrm{sp}}$ project onto having \emph{exactly one} failure among the four marked bond checks, of species $\mathrm{sp}$ on the left or right station respectively. By~\eqref{eq:sector_mult} and~\eqref{eq:Cn_decomp}, for every fixed pattern of spectator checks the ranges of $L_d^{\mathrm{sp}}$ and $R_d^{\mathrm{sp}}$ have equal dimension, so there is a spectator-preserving partial isometry $U_d^{\mathrm{sp}} \in \calC_{D_d}$ with $(U_d^{\mathrm{sp}})^* U_d^{\mathrm{sp}} = L_d^{\mathrm{sp}}$, $U_d^{\mathrm{sp}} (U_d^{\mathrm{sp}})^* = R_d^{\mathrm{sp}}$, repeated periodically. \phantomsection\label{def:hopping}Define
+\begin{equation}\label{eq:blocked_hop}
+Q_d = \frac{1}{2}\sum_{\mathrm{sp} \in \{e, f\}} \big(L_d^{\mathrm{sp}} + R_d^{\mathrm{sp}} + U_d^{\mathrm{sp}} + (U_d^{\mathrm{sp}})^*\big), \qquad
+V_d^{\mathrm{phys}} = \epsilon(1 - 2 Q_d), \qquad V_d = -2\epsilon Q_d.
+\end{equation}
+Then $\|V_d^{\mathrm{phys}}\| = \epsilon$, $V_d$ kills the disk kernel, and $0 \le Q_d \le M_d$ where $M_d$ is the sum of the four failure projections on bond $d$, so~\eqref{eq:form_bound} holds with $\lambda_- = 4\epsilon/m$ and $\lambda_+ = 0$.
+
+Each marked check touches two bonds, so on every fixed count space $(s, k)$ (preserved by every move) with off-track failure count $N_{\mathrm{off}}$,
+\begin{equation}\label{eq:hop_decomp}
+H' = (a - 4\epsilon) s + (b - 4\epsilon) k + 4\epsilon N_{\mathrm{off}} + 2\epsilon\sum_d R_d, \qquad R_d = M_d - Q_d \ge 0.
+\end{equation}
+Placing failures on distinct rows and transporting a unit seed along each row via $U$ reduces each row to the discrete Laplacian with Dirichlet sine trial $\sin(\pi j/(L+1))$ ($1 \le j \le L$) of Rayleigh energy
+\begin{equation}\label{eq:sine_trial}
+w - 4\epsilon + 2\epsilon\big[1 - \cos(\pi/(L+1))\big] \longrightarrow w - 4\epsilon \qquad (L \to \infty),
+\end{equation}
+establishing the exact count infimum $(a - 4\epsilon)s + (b - 4\epsilon)k$. Conversely, attaining equality on a nonzero vector with $s + k > 0$ requires $N_{\mathrm{off}} = 0$ and $\langle \psi, R_d \psi\rangle = 0$ for every bond $d$. On any bond with $\ge 2$ failures, $R_d = M_d \ge 2$ forbids occupancy; on a bond with $1$ failure, $R_d \psi = 0$ forces the right component to equal $U$ times the left component. Taking any nonzero pattern and repeatedly moving the rightmost occupied station on a nonempty row to the right produces infinitely many orthogonal components of equal positive norm, impossible in $\ell^2$. For $0 < \epsilon < m/4$, Theorem~\ref{thm:dressed}(1) restricts all ground states to minimizing sector vectors, leaving only the empty vacuum with gap $2\min(A, B) = 2(m - 4\epsilon)$ (attained by separated two-defect sine trials). For $\epsilon > m/4$, finite sine trials have strictly negative energy, refuting~\eqref{eq:gs_ineq} for the vacuum.
+
+At criticality $\epsilon = m/4$, the shifted check weights $w_i - 4\epsilon \ge 0$ make~\eqref{eq:hop_decomp} a sum of positive local terms. On edge rectangles $[-4n-2, 4n+2]\times[-8h-4, 8h+4]$ ($h, n \ge 1$), internal bond disks sit strictly inside the rectangle while only the two end bonds in each row $|k| \le h$ cross the boundary. Resetting interior blocks onto trials of $\le 2$ defects near the origin (leaving end stations empty) bounds the interior remainder sum by $2C + b_{n,h}$, where $b_{n,h}$ is $2\epsilon$ times the expected count at exterior end stations $j = \pm(n+1)$ ($|k| \le h$). Letting $n \to \infty$ proves $\sum_{d \in B}\omega(R_d) < \infty$ on every row. On any $p$-station segment whose intervening $R_d$ vanish in expectation, the same rightward-collision and equal-norm propagation forces at most one failure per segment with uniform station probabilities $\le 1/p$; by translation compactness along each tail as $p \to \infty$, $b_{n,h} \to 0$. A second rectangle reset comparing against minimizing reduced-cost patterns placed on separated length-$L$ intervals (so no pair of intervals shares a bond) in the central row gives
+\[
+4\epsilon\sum_{i\in J,\,\mathrm{off}} \omega(N_i) + 2\epsilon\sum_{d\in B} \omega(R_d) \le 2q\epsilon\big[1 - \cos(\pi/(L+1))\big] + b_{n,h}.
+\]
+Sending $n \to \infty$, then $L \to \infty$, then $h \to \infty$ annihilates all off-track failures and all $R_d$; sending $p \to \infty$ in the segment bound eliminates every marked failure, leaving the empty vacuum by Theorem~\ref{thm:exhaustion}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_sharp_radii_and_critical_hopping.pdf}
+\caption{Sharp stability radii and critical blocked-hopping gap closure (Theorems~\ref{thm:separated} and~\ref{thm:hopping}). (a)~Optimal vacuum gap lower bounds $2(m - 2\epsilon)$ for separated disks (closing at $\epsilon = m/2$) versus $2(m - 4\epsilon)$ for two-layer periodic blocked hopping (closing at $\epsilon = m/4$). (b)~Scaled compressed critical pair energy $(L+1)^2 E_{\mathrm{pair}}$ at $\epsilon = m/4$ across track lengths $L = 4$--$256$, approaching $\pi^2/2 = 4.93480$ ($L=256$ yields $4.93474$).}
+\label{fig:radii_hopping}
+\end{figure}
+
+\section{Impurity pinning, mixed non-Abelian lowering, and zero-row-cost continua}\label{sec:pinning}
+
+Keep the subcritical blocked-hopping interaction~\eqref{eq:blocked_hop} with $0 < \epsilon < m/4$ and reduced weights $A = a - 4\epsilon > 0$, $B = b - 4\epsilon > 0$. Adding a vertex pin $-u N_v$ (or face pin $-u N_p$) of strength $u > 0$ at a marked station introduces the one-dimensional discrete Schr\"odinger binding energy, geometric decay factor, and inverse threshold map~\cite{ApollaroPlastina06}:
+\begin{equation}\label{eq:pin_Dzu}
+D(u) = \sqrt{4\epsilon^2 + u^2} - 2\epsilon, \qquad
+z(u) = \frac{2\epsilon}{\sqrt{4\epsilon^2 + u^2} + u} \in (0, 1), \qquad
+U(d) = \sqrt{d(d + 4\epsilon)}.
+\end{equation}
+
+\begin{theorem}[Sparse multi-row pinning and non-Abelian $(1,2)$ vacuum lowering]\label{thm:pinning}
+Add any finite or countable set of vertex ($i = e$, $c_e = A$) and face ($i = f$, $c_f = B$) pins, at most one per horizontal row, obeying the tail margin $D(u_p) \le c_{i(p)} - \eta$ for some $\eta \in (0, \min(A, B)]$ outside finitely many pins. Let $S_i(l)$ be the supremum of sums of $D(u_p)$ over sets of at most $l$ pins of species $i$. Then for every allowed count pair $(s, k)$ in sector $r$, the exact count infimum is $C(s, k) = As + Bk - S_e(s) - S_f(k)$, attained precisely when maximizing sets of exact sizes $s$ and $k$ exist (with minimizing vectors given by seed spaces tensored with products of the geometric orbitals $p_j = \frac{1-z^2}{1+z^2} z^{2|j|}$ centered on the chosen pins), and~\eqref{eq:density_rep} gives all algebraic ground states.
+
+In particular, for a single vertex pin of strength $u > 0$ ($D = D(u)$):
+\begin{enumerate}
+\item Every nontrivial electric sector $r = (1, \rho)$ returns as a normalizable ground state (multiplicity $\dim\rho$) precisely when $A - D \le B m_r$, strictly before vacuum instability.
+\item The empty vacuum remains a ground state precisely for $D \le d_c$, with vacuum gap $\Delta_{\mathrm{vac}} = \min(2B, d_c - D)$, where
+\begin{equation}\label{eq:nonab_dc}
+d_c = \begin{cases} 2A, & G \text{ Abelian}, \\ \min(2A, A + 2B), & G \text{ non-Abelian}. \end{cases}
+\end{equation}
+Thus in every non-Abelian group with $A > 2B$, the vacuum loses stability via the mixed one-star, two-flux $(1,2)$ channel (multiplicity $d_{(1,1)}(1,2) = q - \#\text{conjugacy classes} > 0$) strictly below the two-star threshold $2A$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+On $\ell^2(\Z)$, the scalar operator $T_u = T - u|0\rangle\langle 0|$ with $(Tf)_j = \epsilon(2f_j - f_{j-1} - f_{j+1})$ has simple negative eigenvector $\phi_j = \sqrt{p_j}$ at eigenvalue $-D(u)$ (since $\epsilon(z^{-1} + z - 2) = D$ and $\epsilon(z^{-1} - z) = u$) and strictly positive quadratic form on $\phi^\perp$ (any two-plane contains a nonzero vector vanishing at $0$, where $T$ is strictly positive).
+
+Fix a sector, off-track pattern, and row species counts, and set $\varphi(x) = \|\xi_x\|$ for each joint pattern $x$. Comparing cross terms $-2\epsilon\RePart\langle \xi_y, U_d^{\mathrm{sp}}\xi_x\rangle \ge -2\epsilon \varphi(y)\varphi(x)$ on single-failure bonds and using $(\varphi(x) - \varphi(y))^2 \le 2\varphi(x)^2 + 2\varphi(y)^2$ on $l \ge 2$ failure bonds (whose scalar kinetic term therefore contributes at most $2\epsilon l$, matching the true diagonal) bounds $H'$ from below by $As + Bk + 4\epsilon N_{\mathrm{off}}$ plus exact pin diagonals plus independent scalar kinetic forms $T$ per species per row compressed to distinct within-species positions (opposite species may coincide). Extending $l$ same-species coordinates from strictly increasing tuples to all tuples by antisymmetrization divided by $\sqrt{l!}$ is an isometry preserving nearest-neighbor moves; projecting each slot onto $\phi$ and $\phi^\perp$ kills any component with two slots in $\phi$ by antisymmetry, permitting at most one discount $D(u_p)$ per row and forcing strict excess whenever any complementary slot or unpinned row is occupied. Placing one defect per maximizing row and long sine trials~\eqref{eq:sine_trial} on unused rows proves sharpness and the exact attainment rule.
+
+To rule out states with infinitely many defects before assuming normality, put $K_{\mathrm{pin}} = \sum_p [D(u_p) - c_{i(p)} + \eta]_+ < \infty$ so $C(s, k) \ge \eta(s + k) - K_{\mathrm{pin}}$. Applying the rectangle reset of Theorem~\ref{thm:hopping} at fixed height $h$ first gives finite strip count and vanishing end counts $b_{n,h}, e_{n,h} \to 0$ as $n \to \infty$ (where $e_{n,h}$ counts failures at the inside end stations). Adding $\epsilon e_{n,h}$ supplies the missing Dirichlet end diagonals for the same-species scalar comparison inside the rectangle, giving the height-independent bound $\eta\,\omega(N_J) - K_{\mathrm{pin}} \le 2C + b_{n,h} + \epsilon e_{n,h}$. Sending $n \to \infty$ and then $h \to \infty$ bounds the global expected defect count by $(2C + K_{\mathrm{pin}})/\eta$, recovering unique densities via~\eqref{eq:compress_tail} and completing the classification by the shifted form equivalence and second reset of Theorem~\ref{thm:dressed}(1).
+
+For a single vertex pin, in a nontrivial electric sector $(1, 0)$ costs $A - D$ with multiplicity $\dim\rho$ against the cheapest zero-star channel $B m_r$. In the vacuum, $(0, 2)$ costs $2B$ and $(2, 0)$ costs $2A - D$; a single star requires at least two fluxes since $W^G = 0$ and $F_1(1) = \varnothing$. For Abelian $G$, conjugation on $F_k(1)$ is trivial so no $(1, k)$ channel exists; for non-Abelian $G$, some noncentral element has a nonsingleton conjugacy orbit, contributing a nontrivial irrep to $\ell^2(F_2(1))$ whose dual appears in $W$, giving $d_{(1,1)}(1, 2) = q - \#\text{conjugacy classes} > 0$ and cost $A + 2B - D$, proving~\eqref{eq:nonab_dc}.
+\end{proof}
+
+When the tail margin $\eta > 0$ fails at a limiting array of vertex pins, a sharp transition emerges between gapless uniqueness, finite-dimensional exact-row kernels, and a continuum of non-normal pure ground states.
+
+\begin{theorem}[Zero-row-cost transition and continuum of inequivalent pure states]\label{thm:zerorow}
+Under subcritical blocked hopping~\eqref{eq:blocked_hop}, place one vertex pin of strength $u_l \ge 0$ at station $0$ of each row $l \in \Z$ with $D_l = D(u_l) \le A$ and $\limsup_{|l|\to\infty} D_l = A$. Write $r_d = z_l^{|j+1|-|j|}$ on bond $d = (j, j+1)$ of row $l$ ($z_l = z(u_l)$) and define the positive local bond operators
+\begin{equation}\label{eq:Wd_pos}
+W_d = 2\epsilon(M_d - Q_d) + \epsilon(r_d - 1) N_j^e + \epsilon(r_d^{-1} - 1) N_{j+1}^e \ge 0.
+\end{equation}
+Then the algebraic ground states are precisely the common zero states of all positive local terms in $H_{\mathrm{pin}} = \sum_{\mathrm{off}} w_i N_i + B\sum_{\text{marked faces}} N_i + \sum_{j,l}(A - D_l) N_{j,l}^e + \sum_d W_d$. They carry zero flux or off-track failures and occupy only rows with $D_l = A$ (at most one star per row, with marginal probabilities proportional to $p_j$). The vacuum gap above the full kernel is
+\begin{equation}\label{eq:zerorow_gap}
+\Delta_{\mathrm{ker}} = \min(2B, \gamma), \qquad \gamma = \inf\big(\{A\} \cup \{A - D_l : D_l < A\}\big).
+\end{equation}
+In particular: (i)~if $D_l < A$ for all $l$, the empty vacuum is the unique algebraic ground state yet gapless ($\gamma = 0$); (ii)~if infinitely many rows satisfy $D_l = A$ (e.g.\ uniform $u_l = U(A) = \sqrt{A(A+4\epsilon)}$), the kernel supports continuum-many pairwise inequivalent pure algebraic ground states escaping the entire finite-defect density class~\eqref{eq:density_rep}, and has strictly positive gap $\min(2B, \gamma) > 0$ whenever $\sup\{D_l : D_l < A\} < A$ (equivalently $\gamma > 0$); if only finitely many rows satisfy $D_l = A$, the kernel is finite-dimensional and (since $\limsup_{|l|\to\infty} D_l = A$ then forces $\gamma = 0$) gapless.
+\end{theorem}
+
+\begin{proof}
+At every marked star, the added bond diagonals in~\eqref{eq:Wd_pos} telescope to $D_l - u_l\one_{j=0}$ by the scalar recurrences $\epsilon(z^{-1} + z - 2) = D_l$ and $\epsilon(z^{-1} - z) = u_l$, establishing the local commutator decomposition of $H_{\mathrm{pin}}$. On one electric failure, $W_d$ has form $\epsilon\|\sqrt{r_d} U_d^e\xi_L - r_d^{-1/2}\xi_R\|^2 \ge 0$; on one face failure it has ratio $1$; on $\ge 2$ failures $W_d \ge \epsilon M_d$, yielding $0 \le W_d \le C_0 M_d$ with $C_0 = \epsilon(2 + 1/z(U(A)))$. Every common zero state therefore satisfies~\eqref{eq:gs_ineq}.
+
+Conversely, applying the rectangle reset of Theorem~\ref{thm:hopping} yields $\sum_j \omega(W_{(j,j+1),l}) < \infty$ per row, and orienting distant $p$-station segments \emph{toward} station $0$ (where electric amplitude increases by $1/z_l \ge 1$ per step while face amplitude stays constant) bounds the outermost station count by $1/p \to 0$, proving end-energy decay $b_{n,h} \to 0$. For any $\delta > 0$, choosing a height containing a row with $A - D_l < \delta$ and resetting each block onto at most one truncated orbital star on that row plus one distant sine flux on another row costs at most $B\one_{t \neq 1} + 2\delta$; cancelling the block lower bound $B\one_{t\neq 1}$ leaves at most one flux per block, and letting width $\to \infty$, then $\delta \downarrow 0$ forces $\omega(W_d) = \omega(N_{\mathrm{off}}) = (A - D_l)\omega(N_{j,l}^e) = 0$ everywhere. Because $\omega(W_d) = 0$ enforces equal face occupation weight at every station along a row, the lone flux weight vanishes as the width grows, eliminating all fluxes as well as all stars on $D_l < A$ rows and enforcing $p_{j+1,l} = r_d^2 p_{j,l}$ on $D_l = A$ rows.
+
+For the gap~\eqref{eq:zerorow_gap}, on finite patterns any face requires $\ge 2$ faces (cost $\ge 2B$), any off-track star costs $\ge a$, any star in a $D_l < A$ row costs $\ge \gamma$, and a second star in an exact row or any component orthogonal to the orbital on an exact row costs $\ge A$ by the scalar line proof of Theorem~\ref{thm:pinning}. Sharpness follows from two-face sine trials ($2B$), pairing an exact-row orbital with a positive-cost orbital when an exact row exists or pairing two positive-cost orbitals with $D_l \to A$ when none exists ($\gamma < A$), or pairing an exact-row orbital with distant sine trials projected off the orbital on a second exact row ($\gamma = A$). Finally, when infinitely many rows $J_0$ have $D_l = A$, prescribing any occupied subset $S \subset J_0$ via central probability $p_0$ on $S$ and $0$ on $J_0 \setminus S$ defines a nonempty weak-$*$ compact face of common zero states (constructed as diagonal weak-$*$ limits of finite-subset product orbital states); maximizing expectations successively along a countable norm-dense list of self-adjoint local operators extracts a pure state in that face. If two prescriptions $S_1, S_2$ differ on infinitely many rows, projections onto at least one star in $[-n, n]$ on the $n$-th differing row converge strongly to $1$ and $0$ in the two GNS representations (and to $0$ in every finite-defect $\pi_r$), ruling out intertwiners and excluding~\eqref{eq:density_rep}. Partitioning $J_0$ into countably many infinite blocks yields continuum-many pairwise inequivalent pure ground states.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_single_pin_lowering_and_7ion_return.pdf}
+\caption{Single-pin non-Abelian $(1,2)$ lowering and $7$-ion center-return protocol (Theorem~\ref{thm:pinning}, $D(S_3)$, $a=1.2, b=0.6, \epsilon=0.1 \implies A=0.8, B=0.2$). (a)~Electric onset at $U(0.4) = 0.56569$ and non-Abelian mixed $(1,2)$ vacuum loss at $U(1.2) = 1.38564$, strictly below the naive two-star threshold $U(1.6) = 1.78885$ (shaded coexistence window). (b)~Exact $7$-site evolution versus $128$-dimensional $6$-step Trotter circuit ($108$ entanglers) and $2{,}048$-shot readout forecast at $\epsilon\tau = 1.2$.}
+\label{fig:single_pin}
+\end{figure}
+
+\section{Two pins on one row: second-star binding and universal third-addition bounds}\label{sec:twopin}
+
+Keep subcritical blocked hopping~\eqref{eq:blocked_hop} and place two equal vertex pins of dimensionless depth $v = u/\epsilon > 0$ at stations $0$ and $R \ge 1$ of row $0$ (no other pins). Measure star energies relative to $sA$ in units of $\epsilon$, and let $(tf)(j) = 2f(j) - f(j+1) - f(j-1)$ and $h = t - v(|0\rangle\langle 0| + |R\rangle\langle R|)$. Define the even and odd one-body binding energies $d_\pm = 2(\cosh\kappa_\pm - 1)$ by
+\begin{equation}\label{eq:two_pin_roots}
+2\sinh\kappa_\pm = v(1 \pm e^{-R\kappa_\pm}), \qquad \kappa_\pm > 0
+\end{equation}
+($d_- = 0$ when $vR \le 2$), write $d = d_+$, and let $\phi$ be the normalized positive even orbital proportional to $e^{-\kappa_+|j|} + e^{-\kappa_+|j-R|}$.
+
+\begin{theorem}[Second-star binding threshold and large-separation shift]\label{thm:twopin}
+In every sector block with $d_r(2, 0) > 0$, the exact two-star infimum is $2A + \epsilon E$ with $E \le -d$. A normalizable two-star ground state exists (of dimension $d_r(2, 0)$) if and only if $E < -d$ (threshold attainment at $E = -d$ is excluded), equivalently if and only if
+\begin{equation}\label{eq:two_pin_crit}
+v > \frac{2}{R} + \delta_R(v), \qquad \delta_R(v) > 0,
+\end{equation}
+where $\delta_R(v)$ is the unique positive quadratic minimum~\eqref{eq:delta_R} below. For every fixed $R \ge 1$ there is an open interval above $2/R$ without binding despite two negative one-body orbitals (at $R = 1$, no second star binds through $v = 15/4$, whereas binding holds for $v \ge 5$). For all sufficiently large $R$, there is a unique critical strength $v_c(R)$ obeying
+\begin{equation}\label{eq:vc_asymp}
+v_c(R) = \frac{2}{R} + \frac{\calI}{R^2} + o(R^{-2}), \qquad
+\calI = \int_\R |F(s)g'(s) - F'(s)g(s)|^2\,ds = 1.1622009498\ldots,
+\end{equation}
+where $F(s) = c_*(e^{-\lambda|s|} + e^{-\lambda|s-1|})$ ($\|F\|_2 = 1$), $\lambda = 1 + e^{-\lambda} = 1.2784645428\ldots$, and $g(s) = \max(-1, \min(1, 2s-1))/\sqrt{2}$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1: Flat transport and chamber operator.} On ordered pairs $x < y$ in row $0$, any two legal moves forming a square use bonds whose starting indices differ by at least $2$, so their radius-$3$ disks are vertex-disjoint and commute. Moving the right particle first constructs path-independent right-step transport from the leftmost configuration, trivializing the fiber bundle on every finite interval and hence on the full ordered chamber. By~\eqref{eq:hop_decomp}, each isolated star has kinetic diagonal $1$ per incident bond while an adjacent pair $(j, j+1)$ shares a bond contributing diagonal $4$ instead of $2$ (a collision penalty of $g = 2$ on top of hard-core exclusion). Writing $(C_1\psi)(j) = \psi(j, j+1)$ and $H_0 = h_1 + h_2$ on antisymmetric functions ($f \wedge g = f(x)g(y) - g(x)f(y)$), the transported chamber Hamiltonian is
+\begin{equation}\label{eq:H2_chamber}
+H_2 = H_0 + 2 C_1^* C_1, \qquad E = \inf_{\|\psi\|=1} \langle \psi, H_2\psi\rangle.
+\end{equation}
+For $vR \le 2$, $h$ is strictly positive on odd functions; for $vR > 2$, $h$ has one odd negative orbital at $-d_- > -d$. Decomposing $H_0 + d$ into one-body orbitals leaves at most one negative direction ($\phi \wedge \phi_-$), proving that $E < -d$ implies existence of a unique strictly positive chamber minimizer symmetric under $(x, y) \mapsto (R-y, R-x)$ (which identifies unitarily with even $\otimes$ odd via $f \otimes g \mapsto f \wedge g$).
+
+\textbf{Step 2: Exact zero-escape variational functional and non-attainment.} On even $\otimes$ odd, denote by $\Pi_\phi$ the projection onto $\phi$ in the even slot, $\Pi_\phi^\perp = 1 - \Pi_\phi$, $L_0 = H_0 + d$ (obeying $L_0|_{\ran \Pi_\phi^\perp} \ge d - d_- > 0$), $Jf = C_1(\phi \wedge f)$, $g_0(j) = g(j/R)$, and $b_0 = J g_0$. Any negative test of $H_2 + d$ has nonzero odd component at $R$ paired with $\phi$; scaling it to $1/\sqrt{2}$ at $R$ and writing it as $g_0 + w$ (where $w$ belongs to the Hilbert space $\mathcal{W}_{\mathrm{odd}}$ of odd one-body sequences obeying $w(0) = w(R) = 0$ and $\|\nabla w\|_2 < \infty$) yields pin cost $-v$, kinetic energy $2/R + \|\nabla w\|^2$, and exact threshold criterion~\eqref{eq:two_pin_crit} with
+\begin{equation}\label{eq:delta_R}
+\delta_R(v) = \min_{\substack{w \in \mathcal{W}_{\mathrm{odd}} \\ \chi \in \ran \Pi_\phi^\perp}} \Big\{ \|\nabla w\|^2 + \langle \chi, L_0\chi\rangle + 2\|b_0 + Jw + C_1\chi\|^2 \Big\} > 0,
+\end{equation}
+since $g_0 + w$ is approximated in difference norm by compactly supported tapered odd functions and $b_0 \neq 0$ on the right tail. Completing squares around any trial $(w, \chi)$ with $b = b_0 + Jw + C_1\chi$, dual residual $r_w(f) = \langle \nabla f, \nabla w\rangle + 2\langle Jf, b\rangle$, and $r_\chi = L_0\chi + 2\Pi_\phi^\perp C_1^* b$ yields the two-sided certificate
+\begin{equation}\label{eq:delta_cert}
+F_{\mathrm{tr}} - \|r_w\|_*^2 - \|r_\chi\|^2/(d - d_-) \le \delta_R(v) \le F_{\mathrm{tr}}.
+\end{equation}
+At $R = 1, v > 2$ ($z = 1/(1+v)$, $\gamma_1 = 2 - 2/(v^2-1)$), keeping only the central contact $(0, 1)$ gives $\frac{2(1-z^2)\gamma_1}{\gamma_1 + 2z^2} \le \delta_1(v) \le 2(1-z^2) + (1-z)^2$, which exceeds $v - 2$ throughout $(2, 15/4]$ (minimum margin $> 0.073$) and falls below $v - 2$ at $v \ge 5$.
+
+To exclude a threshold eigenvector at $E = -d$, pick $0 < \alpha < \beta < \kappa_+$ and test the clipped subsolution $f_N(x, y) = [(1 - y/N + e^{-\alpha y})\phi(x) - e^{-\beta y}]_+$ on $y \ge Y > R + 2$: before clipping, $(H_2 + d)f_N \le 0$ uniformly in $N$ for large $Y$, and clipping only lowers the operator value, so a positive maximum of $c' f_N / \psi$ in the interior would contradict finite support by propagation in $y$. Letting $N \to \infty$ forces a non-summable lower bound on $\psi(0, y)$, contradiction.
+
+\textbf{Step 3: Large-$R$ uniqueness and contact relaxation.} In rescaled parameters $\tilde{p} = Rv \in [2, M]$ and $\tilde{k} = R\kappa_+$, $2R\sinh(\tilde{k}/R) = \tilde{p}(1 + e^{-\tilde{k}})$ converges to $2\tilde{k} = \tilde{p}(1 + e^{-\tilde{k}})$ with $d - d_- \ge c_M/R^2$, $|\phi(j)| \le C R^{-1/2} e^{-c_1 m_j/R}$, $|\nabla \phi(j)| \le C R^{-3/2} e^{-c_1 m_j/R}$, $\|b_0\| + \|\partial_{\tilde{p}} b_0\| = O(R^{-1})$, $\|\nabla b_0\| = O(R^{-3/2})$, $\|b_0\| \ge c_2/R$, and $\|Jw\| + \|(\partial_{\tilde{p}} J)w\| \le C R^{-1/2}\|\nabla w\|$. Writing $K = t_1 + t_2$ for the free chamber kinetic form ($K[\xi] = 2\|C_1\xi\|^2 + K_{\mathrm{int}}[\xi]$, where $K_{\mathrm{int}}$ sums squared differences over legal chamber edges) and $V$ for the pin indicator on both coordinates, one-dimensional Sobolev telescoping yields $\|\chi\| \le C R L_0[\chi]^{1/2}$, $K[\chi] \le C L_0[\chi]$, and $\langle \chi, V\chi\rangle \le C R L_0[\chi]$ for all $\chi \in \ran \Pi_\phi^\perp$. The zero trial gives $\delta_R \le C/R^2$; transferring minimizers across nearby $\tilde{p}, \tilde{p}'$ shows $|\delta_R(\tilde{p}'/R) - \delta_R(\tilde{p}/R)| \le C|\tilde{p}'-\tilde{p}|/R^2$, proving uniqueness of $v_c(R)$ for large $R$ (uniformly above $M/R$, two disjointly tapered single-pin orbitals give $E < -d$), with $R v_c(R) = 2 + O(R^{-1})$ and $\tilde{k} \to \lambda = 1 + e^{-\lambda}$.
+
+Freezing $w = \chi = 0$ would yield contact energy $2\|b_0\|^2$; we show that lattice-scale contact relaxation in $\chi$ cuts this leading energy exactly in half, giving $\delta_R(v) = \|b_0\|^2 + o(R^{-2})$ uniformly on $[2, M]$. With taper width $n_{\mathrm{tap}} = \lfloor\sqrt{R}\rfloor$, construct the chamber-symmetrized linear extension $e_{\mathrm{tap}}$ of $b_0$ by averaging $b_0(x)[1 - (y - x - 1)/n_{\mathrm{tap}}]_+$ with its chamber reflection $(x, y) \mapsto (R-y, R-x)$ (which preserves $b_0$ on adjacent pairs since $\phi$ is even and $g_0$ odd). Then $C_1 e_{\mathrm{tap}} = b_0$, $\|e_{\mathrm{tap}}\| \le \sqrt{n_{\mathrm{tap}} + 1}\,\|b_0\|$, and summing legal differences across at most $n_{\mathrm{tap}} + 1$ diagonals gives $K_{\mathrm{int}}[e_{\mathrm{tap}}] \le C(n_{\mathrm{tap}}\|\nabla b_0\|^2 + n_{\mathrm{tap}}^{-1}\|b_0\|^2) = o(\|b_0\|^2)$. Moreover $\|C_1 \Pi_\phi e_{\mathrm{tap}}\| \le 2\|\phi\|_\infty\|e_{\mathrm{tap}}\| = o(\|b_0\|)$, $K[\Pi_\phi e_{\mathrm{tap}}] \le K[e_{\mathrm{tap}}] + O(R^{-2})\|e_{\mathrm{tap}}\|^2$, and hence $L_0[\Pi_\phi^\perp e_{\mathrm{tap}}] = O(\|b_0\|^2)$. For every $\eta \in \ran \Pi_\phi^\perp$, since $\Pi_\phi^\perp$ reduces $L_0$, expanding $\langle \eta, L_0 \Pi_\phi^\perp e_{\mathrm{tap}}\rangle = \langle \eta, (K - vV + d) e_{\mathrm{tap}}\rangle$ via $K[\cdot] = 2\|C_1\cdot\|^2 + K_{\mathrm{int}}[\cdot]$ and bounding the interior, pin, and scalar remainders by $\sqrt{K[\eta]K_{\mathrm{int}}[e_{\mathrm{tap}}]}$, $CR^{-1}\sqrt{R} L_0[\eta]^{1/2}\|e_{\mathrm{tap}}\|$, and $CR^{-1} L_0[\eta]^{1/2}\|e_{\mathrm{tap}}\|$ gives
+\[
+\langle \eta, L_0 \Pi_\phi^\perp e_{\mathrm{tap}}\rangle = 2\langle C_1\eta, b_0\rangle + o(\|b_0\|)\,L_0[\eta]^{1/2},
+\]
+and taking $\eta = \Pi_\phi^\perp e_{\mathrm{tap}}$ yields $L_0[\Pi_\phi^\perp e_{\mathrm{tap}}] = 2\|b_0\|^2 + o(\|b_0\|^2)$. Choosing the trial $w = 0$ and $\chi = -\frac{1}{2}\Pi_\phi^\perp e_{\mathrm{tap}}$ gives contact vector $\frac{1}{2} b_0 + o(\|b_0\|)$ and objective $\|b_0\|^2 + o(\|b_0\|^2)$. Its two first variations have dual norms $o(\|b_0\|)$ in the $\|\nabla\cdot\|$ norm (by $\|Jw\| \le CR^{-1/2}\|\nabla w\|$) and in the $L_0$-norm (by the bilinear identity above and $\|C_1\eta\| \le CL_0[\eta]^{1/2}$); completing squares directly in the $L_0$-norm (as in~\eqref{eq:delta_cert}) proves the matching lower bound $\delta_R(v) = \|b_0\|^2 + o(R^{-2})$. On the grid $j/R$, $\sqrt{R}\phi(j) \to F(s)$ and $R^{3/2} b_0(j) \to F(s)g'(s) - F'(s)g(s)$ with uniform exponential tails, giving $R^2 \delta_R(v_c) \to \calI$ and proving~\eqref{eq:vc_asymp}.
+\end{proof}
+
+We now prove that two pins can never bind a third star at any separation, depth, or check weight.
+
+\begin{theorem}[Universal hard-core third-addition bound]\label{thm:thirdadd}
+On any finite interval of $M \ge 3$ sites, let $h$ be the Dirichlet discrete Laplacian $t$ plus an arbitrary real site potential, with ordered one-body eigenvalues $\lambda_1 < \lambda_2 < \cdots < \lambda_M$. Let $H_s$ act on $s$ strictly ordered positions as the sum of $s$ copies of $h$ plus $g \ge 0$ per adjacent occupied pair, with ground energy $E_s$ ($E_0 = 0$). Then
+\begin{equation}\label{eq:third_add}
+E_s - E_{s-1} \ge E_3 - E_2 \ge \lambda_3 \qquad (3 \le s \le M),
+\end{equation}
+with equality in the second inequality at $g = 0$. On the infinite line $\Z$, for any finitely supported real site potential with at most two negative one-body eigenvalues (in particular, two equal pins at any separation $R \ge 1$ and depth $v > 0$) and any $g \ge 0$,
+\begin{equation}\label{eq:line_plateau}
+E_s = E_2 \quad (s \ge 2), \qquad \ker(H_s - E_s) = 0 \quad (s \ge 3).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1: Exterior-wedge heat-semigroup bound ($E_3 - E_2 \ge \lambda_3$).} Shift $h$ by $-\lambda_3$ so $\lambda_1 < \lambda_2 < \lambda_3 = 0$, and write $e_* = E_2$. If $e_* \ge \lambda_1$, convexity (Step~2 below) already gives $E_3 - e_* \ge e_* - \lambda_1 \ge 0$; thus assume $e_* < \lambda_1$. Realize the $s$-particle chamber as the $s$-th exterior power $\bigwedge^s \C^M$ with free sum $F_s$. Denote by $\xi_1, \xi_2$ the normalized eigenvectors for $\lambda_1, \lambda_2$, $D = \{\xi_1, \xi_2\}^\perp$ ($h|_D \ge 0$), $p_{\wedge} = \xi_1 \wedge \xi_2$, $S_2 = p_{\wedge}^\perp$, and $S_3 = (p_{\wedge} \wedge D)^\perp$, with projections $Q_2, Q_3$. Both $S_2$ and $S_3$ reduce $F_i$, with $L_i = (F_i - e_*)|_{S_i} \ge (\lambda_1 - e_*)\one > 0$. Setting $d_j = \sqrt{g}\, e_j \wedge e_{j+1}$, $(C_2 z)_j = \langle d_j, z\rangle$, and $C_3^*((u_j)_j) = \sum_j d_j \wedge u_j$ yields $H_i = F_i + C_i^* C_i$.
+
+Rescale a pair ground vector to $p_{\wedge} + z$ ($z \in S_2$), set $c_{\mathrm{ct}} = C_2(p_{\wedge} + z)$, $B_{\mathrm{ct}} = C_2^* c_{\mathrm{ct}}$, and $B_0 = Q_2 B_{\mathrm{ct}}$; then $z = -L_2^{-1} B_0$ and expanding $\langle p_{\wedge}+z, (H_2 - e_*)(p_{\wedge}+z)\rangle = 0$ via $\|c_{\mathrm{ct}}\|^2 = 2\RePart\langle c_{\mathrm{ct}}, C_2(p_{\wedge}+z)\rangle - \|c_{\mathrm{ct}}\|^2$ yields
+\begin{equation}\label{eq:wedge_id}
+\lambda_1 + \lambda_2 - e_* + 2\RePart\langle c_{\mathrm{ct}}, C_2 p_{\wedge}\rangle - \|c_{\mathrm{ct}}\|^2 = \langle B_0, L_2^{-1} B_0\rangle.
+\end{equation}
+For any triple $X = p_{\wedge} \wedge f + y$ ($f \in D, y \in S_3$), using $\|C_3 X\|^2 \ge 2\RePart\langle (c_{\mathrm{ct}, j} f)_j, C_3 X\rangle - \|c_{\mathrm{ct}}\|^2\|f\|^2$ (whose adjoint sends $(c_{\mathrm{ct}, j} f)_j$ to $B_{\mathrm{ct}} \wedge f$ with $B_0 \wedge f \in S_3$), completing the square in $y$ against $L_3$, and substituting~\eqref{eq:wedge_id} gives
+\[
+\langle X, (H_3 - e_*)X\rangle \ge \langle f, hf\rangle + \|f\|^2 \langle B_0, L_2^{-1} B_0\rangle - \langle B_0 \wedge f, L_3^{-1}(B_0 \wedge f)\rangle.
+\]
+With $T = e^{-t' h/2}$ ($t' \ge 0$), $\|Tf\| \le \|f\|$ on $D$ and the exterior-product inequality $\|u \wedge v\| \le \|u\|\|v\|$ give $\|e^{-t' L_3/2}(B_0 \wedge f)\|^2 = e^{t' e_*}\|(T^{\wedge 2} B_0) \wedge Tf\|^2 \le \|f\|^2 \|e^{-t' L_2/2} B_0\|^2$; integrating over $t' \in [0, \infty)$ proves $\langle X, (H_3 - e_*)X\rangle \ge \langle f, hf\rangle \ge 0$, hence $E_3 \ge E_2 + \lambda_3$.
+
+\textbf{Step 2: Particle-number convexity ($E_{s-1} + E_{s+1} \ge 2 E_s$).} By the discrete four-functions / Pr\'ekopa--Leindler inequality for floor and ceiling midpoints (see Gozlan, Roberto, Samson, and Tetali~\cite{GozlanRobertoSamsonTetali14} and Klartag and Lehec~\cite{KlartagLehec19}), for finitely supported $U, V, W, Z \ge 0$ on $\Z^d$ obeying $U(x)V(y) \le W(\lfloor (x+y)/2\rfloor) Z(\lceil (x+y)/2\rceil)$ coordinatewise, coupling $X \sim U/\sum U$ and $Y \sim V/\sum V$ by the common quantile in $(0, 1)$ one coordinate at a time preserves or increases Shannon entropy at rounded midpoints $D_\pm$ (merging runs loses strictly more entropy on original coordinates than on midpoint ties), giving $(\sum U)(\sum V) \le (\sum W)(\sum Z)$. Encoding an $s$-particle configuration by its cumulative counts $x_i \in \{0, \ldots, s\}$ ($x_0 = 0, x_M = s$), the rounded midpoints of counts $s-1, s+1$ are admissible count-$s$ paths, linear site/kinetic terms add identically, and both the adjacent contact cost $g[x_{i+1} - x_{i-1} - 1]_+$ and the $\ell^1$ hop distance $\sum_i |x_i - y_i|$ are midpoint-convex. Applying the summation inequality to closed length-$k$ path products of $K_\tau(x, y) = e^{-\tau(D(x)+D(y))/2} \tau^{\sum_i |x_i - y_i|}$ yields $[\Tr(K_{\tau, s}^k)]^2 \ge \Tr(K_{\tau, s-1}^k)\Tr(K_{\tau, s+1}^k)$; taking $k$-th roots, $k \to \infty$, and $\tau \downarrow 0$ proves $2 E_s \le E_{s-1} + E_{s+1}$, giving~\eqref{eq:third_add}.
+
+\textbf{Step 3: Infinite-line plateau and absence of threshold vectors.} On $\Z$, let $D$ be the orthogonal complement of all negative eigenvectors of $h$ ($\mathrm{codim}\,D \le 2$); $h|_D \ge 0$ with no zero eigenvector (an exterior affine square-summable solution vanishes identically). For any finite interval $I$ with projection $P_I$, $\eta_I(\tau) = \max(0, -\inf_{f\in D, \|f\|=1}\langle f, (h - \tau P_I)f\rangle) = o(\tau)$ as $\tau \downarrow 0$ (otherwise a weak limit would produce a zero eigenvector). Summing~\eqref{eq:third_add} from $3$ to $s$ on exhausting boxes after subtracting $\tau P_I$ yields $E_s^{(\tau)} \ge E_2 - 2\tau - (s-2)\eta_I(\tau)$, giving $E_s = E_2$ at $\tau = 0$ (upper bound by distant sine trials). Any normalized ground vector at $s \ge 3$ tested against $E_s^{(\tau)}$ has expected particle number inside $I$ at most $2 + (s-2)\eta_I(\tau)/\tau \to 2$ as $\tau \downarrow 0$; exhausting $\Z$ by $I$ contradicts total count $s \ge 3$, proving~\eqref{eq:line_plateau}.
+\end{proof}
+
+\begin{corollary}[Complete two-pin plane classification without weight cutoff]\label{cor:planeclass}
+For two equal vertex pins at stations $0, R$ under subcritical blocked hopping and \emph{arbitrary} $A, B > 0$, put $e_1 = A - \epsilon d$ and $e_2 = 2A + \epsilon E$. Every allowed count $(s, k)$ has infimum $As + Bk + \epsilon E_s$ with $E_s = E_2$ ($s \ge 2$) and no attaining vector for $s \ge 3$ or $k > 0$; in particular, every nontrivial flux sector ($t \neq 1$) has $k \ge 1$ and admits no algebraic ground state. The electric and vacuum sector bottoms are:
+\begin{equation}\label{eq:plane_class}
+\begin{cases}
+\min(0,\, 2B,\, e_1 + 2B\one_{G\text{ non-Abelian}},\, e_2) & \text{vacuum}, \\
+\min(B m_r,\, e_1,\, e_2) & \text{nontrivial electric } (q > 2), \\
+\min(e_1,\, e_2 + A) & \text{odd electric } (q = 2).
+\end{cases}
+\end{equation}
+In the $q = 2$ odd electric sector with $R = 1$ and $A = \epsilon/2$, the difference $F(v) = 1 + E_2(v) + d(v)$ has a unique zero $v_* = 5.570081\ldots$; for all $v > v_*$, the odd electric sector loses all ground states even though its bound one-star eigenvector persists.
+\end{corollary}
+
+\begin{proof}
+Finite total pin norm $2u$ yields the height-independent strip bound $(2C + 2u)/\min(A, B)$ directly, and the scalar comparison of Theorem~\ref{thm:pinning} retaining the adjacent-star contact penalty $2$ gives exact count infimum $As + Bk + \epsilon E_s$. By~\eqref{eq:line_plateau}, every $s \ge 3$ costs $e_2 + (s-2)A + kB$ without attainment; for $q > 2$, $\chi_W^2 = (q-2)\chi_{\mathrm{reg}} + 1$ allows $s = 2$ in every electric sector, while for $q = 2$ parity restricts the odd electric sector to odd $s$ (cheapest competitor $s = 3$ costing $e_2 + A$). At $R = 1$, $d(v) = v - 1 + (1+v)^{-1}$, $F(0) = 1$, $F(v) \to -\infty$, and concavity of $E_2$ forces $F'(v) < 0$ beyond any zero, giving uniqueness of $v_*$ and complete loss of odd-sector ground states for $v > v_*$.
+\end{proof}
+
+\begin{proposition}[Finite-row $\pi^2$ escape law]\label{prop:finiterow}
+Compressing the two-pin scalar chamber to $[-m, R+m]$ (retaining outgoing Dirichlet diagonals) with ground energy $E_{s, m}$, whenever $E_2 < -d$ one has
+\begin{equation}\label{eq:pi2_law}
+\lim_{m\to\infty} (m + 1)^2 (E_{s, m} - E_{2, m}) = (s - 2)\pi^2 \qquad (s = 3, 4).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $m \ge \max(1, R-1)$, a linear combination of the first three one-body eigenvectors vanishing at both pins bounds $\lambda_3 \ge 2 - 2\cos(\pi/(m+1))$, giving the lower bound via~\eqref{eq:third_add}. For the upper bound, taking the normalized bound pair $\psi_2$ with spectral gap $-d - E_2 > 0$, applying $T^n = (1 - (H_2 - E_2)/M)^n$ ($M > \|H_2 - E_2\|$) to the pin-pair vector with $n = \lceil 4\log(m+1)/c\rceil$ produces an exponentially accurate compact pair trial inside $[-n, R+n]$, and adjoining one (for $s=3$) or two (for $s=4$) separated exterior Dirichlet sine modes on $m - n - 1$ stations proves~\eqref{eq:pi2_law}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_two_pin_shift_and_6ion_pair.pdf}
+\caption{Two equal vertex pins on one row: certified binding shift and $6$-ion collision contrast (Theorem~\ref{thm:twopin}). (a)~Certified scaled shifts $R^2(v_c(R) - 2/R)$ from two-sided quadratic control~\eqref{eq:delta_cert} (max residual error $1.85\times 10^{-8}$) converging to the $50$-digit ARB limit $\calI = 1.162201$. (b)~$6$-ion ($64$-state) central ion-$3$ occupation at $R=1, \epsilon\tau = 1.2$ comparing interacting pairs ($g = 2$, $131$ entanglers) against collision-free controls ($g = 0$, $96$ entanglers).}
+\label{fig:two_pin}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_third_addition_and_parity_loss.pdf}
+\caption{Universal third-addition escape and $q = 2$ odd-sector parity transition (Theorem~\ref{thm:thirdadd}, Corollary~\ref{cor:planeclass}, Proposition~\ref{prop:finiterow}). (a)~Direct finite-chamber scaled energies $(m+1)^2(E_{3,m}-E_{2,m})$, $(m+1)^2(E_{4,m}-E_{2,m})$, and one-body floor $(m+1)^2\lambda_3$ at $R=1, v=6$, approaching $\pi^2$ and $2\pi^2$. (b)~Competing $q = 2$ odd-sector energies at $R=1, A = \epsilon/2$, showing loss of all odd-sector ground states above $v_* = 5.570081$ (certified line correction $1.01\times 10^{-12}$).}
+\label{fig:third_parity}
+\end{figure}
+
+\section{Trapped-ion experimental protocols matched to Quantinuum H2}\label{sec:protocols}
+
+Lo et al.~\cite{LoIqbal26} recently prepared a $54$-qubit $D(S_3)$ topological wavefunction on Quantinuum's H2 trapped-ion processor using $^{171}\mathrm{Yb}^+$ hyperfine qubits (encoding each $d = 6$ edge qudit as one qubit plus one qutrit), demonstrating cyclic non-Abelian flux fusion and universal gates, building on the trapped-ion non-Abelian anyon processor benchmarks of Iqbal et al.~\cite{IqbalTantivasadakarn24}. \phantomsection\label{def:ion_proto}Using standard trapped-ion depolarizing parameters (two-qubit entangler fidelity $0.9982$ and SPAM visibility $0.994$, $2{,}048$ shots per setting, pointwise $95\%$ normal half-widths), our theorems yield three quantitative protocols directly compatible with H2-scale registers:
+
+\begin{enumerate}
+\item \textbf{$6$-qubit $D(S_3)$ cycle-dyon Ramsey interference (Theorem~\ref{thm:dyon}).} Encode the competing $(1,1)$ and $(0,2)$ cycle-dyon rays in a $6$-qubit parity register using $5$ CNOT entanglers for preparation and $5$ for readout ($10$ two-qubit gates total, net visibility $0.994 \times 0.9982^{10} = 0.97626$). Sweeping detuning $(a - b)/b \in [-0.5, 0.5]$ at $b\tau = 4$ yields ideal $\cos^2((a-b)\tau/2)$ fringes (verified in $64$-dimensional statevector evolution to $4.44\times 10^{-16}$) and noisy return probability $0.98813 \pm 0.00469$ at degeneracy $a = b$ (Figure~\ref{fig:dyon_ramsey}(b)).
+\item \textbf{$7$-ion single-pin center-return test (Theorem~\ref{thm:pinning}).} Encode a $7$-station transported row with ion~$4$ initially excited and implement $H_{\mathrm{row}} = -\frac{\epsilon}{2}\sum_{j=1}^6 (X_j X_{j+1} + Y_j Y_{j+1}) - u n_4$ via $6$ symmetric Trotter steps ($108$ tunable entanglers) to $\epsilon\tau = 1.2$. Sweeping $v = u/\epsilon \in [0, 6]$ ($26{,}624$ shots plus controls) forecasts center-ion occupation rising from $0.09090 \pm 0.01245$ ($v = 0$) to $0.38366 \pm 0.02106$ ($v = 2$) and $0.82776 \pm 0.01635$ ($v = 6$), while doubling to $12$ steps cuts maximum Trotter bias from $0.01555$ to $0.00383$ (Figure~\ref{fig:single_pin}(b)).
+\item \textbf{$6$-ion two-pin collision-phase contrast (Theorem~\ref{thm:twopin}).} Encode $6$ stations at $R = 1$ with ions~$3$ and~$4$ initially excited under $H_{\mathrm{pair}} = -\frac{1}{2}\sum_{j=1}^5 (X_j X_{j+1} + Y_j Y_{j+1}) + 2\sum_{j=1}^5 n_j n_{j+1} - v(n_3 + n_4)$ ($6$ steps, $131$ entanglers, $\epsilon\tau = 1.2$; ideal Trotter bias $\le 0.00603$). Interleaving a collision-free $g = 0$ control ($96$ entanglers) separates the blocked-bond penalty cleanly at $v = 4$: central ion-$3$ occupation is forecast at $0.54700$ (interacting) versus $0.76898$ (free control), a $0.22198$ contrast well above $2{,}048$-shot sampling error (Figure~\ref{fig:two_pin}(b)).
+\end{enumerate}
+
+\section{Computational verification}\label{sec:numerics}
+
+All $50$-digit ARB constants, exact $1{,}296$-state $D(S_3)$ minimal-disk projector checks, Verlinde Gibbs shell convolutions, $256$-pattern blocked-hopping remainder audits, full $64$- and $128$-dimensional Trotter circuit simulations, two-sided quadratic $\delta_R(v)$ certifications, and sparse-chamber third-addition and parity tests were implemented and executed in \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py} (runtime $18.4\;\mathrm{s}$; full JSON records in \texttt{data/\allowbreak verification\_\allowbreak summary.json}). Table~\ref{tab:l04_checks} summarizes each check.
+
+\begin{table}[t]
+\centering
+\caption{Summary of ARB, exact group-algebra, circuit, and chamber verifications (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}).}
+\label{tab:l04_checks}
+\small
+\begin{tabular}{@{}p{0.44\textwidth}p{0.50\textwidth}@{}}
+\toprule
+Verification target & Outcome \\
+\midrule
+$50$-digit ARB pinning thresholds \& integral $\calI$ (Thms.~\ref{thm:pinning}, \ref{thm:twopin}) & $U(0.4) = 0.56568542$, $U(1.2) = 1.38564065$, $U(1.6) = 1.78885438$; $\lambda = 1.2784645428$, $\calI = 1.1622009498$ (quad err $0.00$) \\
+Exact $6^4 = 1{,}296$-state $D(S_3)$ disk \& Verlinde KMS (Thms.~\ref{thm:exhaustion}--\ref{thm:kms}) & Ranks $[216, 216, 36]$, $[A_v, B_f]$ err $0.00$; Gibbs conv err $2.50\times 10^{-16}$; $\mathrm{TV}(\beta=4, L=8) = 1.14\times 10^{-16}$ \\
+$D(S_3)$ dyon crossing \& $6$-qubit Ramsey circuit (Thm.~\ref{thm:dyon}) & $L = 32$ mult $/F^2 = 2.3765 \to 2.5$; $64$-dim Ramsey err $4.44\times 10^{-16}$; $a=b$ noisy $0.9881 \pm 0.0047$ \\
+$256$-pattern blocked-hopping kernel \& $7$-ion return (Thms.~\ref{thm:hopping}--\ref{thm:zerorow}) & $\mathrm{null}(R) = \mathrm{null}(W) = 6$, occ err $2.22\times 10^{-16}$; $L=257$ shifts $2.09364, 1.99435$; $7$-ion bias $0.01555 \to 0.00383$ \\
+Two-pin two-sided $\delta_R(v)$ cert ($R = 1$--$16$) \& $6$-ion pair (Thm.~\ref{thm:twopin}) & $v_c(1) = 4.104592$, $v_c(16) = 0.129608$, $R=16$ shift $1.17970$ ($m=64$ box, resid err $1.85\times 10^{-8}$); $6$-ion bias $0.00603$ \\
+Third-addition bound, $\pi^2$ row \& $q=2$ parity loss (Thm.~\ref{thm:thirdadd}, Cor.~\ref{cor:planeclass}) & $64/64$ potentials PASS ($45$ nontrivial, $g=0$ err $2.86\times 10^{-14}$); $m=16$ sc$_3 = 10.9188$; $v_* = 5.570081$ (corr $1.01\times 10^{-12}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Open problems}\label{sec:open}
+
+Three open problems stand out beyond the results established here: (i)~obtaining explicit numerical stability radii for arbitrary non-commuting overlapping perturbations beyond the qualitative small-$s$ spectral-flow interval of Theorem~\ref{thm:dressed}(2); (ii)~extending the cofinal boundary-stabilizer exhaustion and thermal screening proofs of Theorems~\ref{thm:exhaustion}--\ref{thm:kms} to general Levin--Wen string-net models built from arbitrary fusion categories~\cite{BolsKjaer25}; and (iii)~determining whether the hard-core third-addition comparison of Theorem~\ref{thm:thirdadd} extends to higher-dimensional impurity clusters or arbitrary $d$-pin arrays without computer-assisted finite-box bounds.
+
+\clearpage
+\section*{Code and data availability}
+Reference metadata and the hardware parameters taken from~\cite{LoIqbal26} (\texttt{data/\allowbreak verified\_\allowbreak refs.json}), the self-contained ARB, exact group-algebra, circuit, and sparse-chamber verification and six-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and machine-readable verification outputs (\texttt{data/\allowbreak verification\_\allowbreak summary.json}) are posted at \url{https://github.com/yspennstate/quantum-double-plane-exhaustion}. A description of the Math Brain method is at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+A Codex agent (OpenAI, \texttt{gpt-6.3-astra}, high reasoning effort, 24 December 2026, run on a remote research host) drafted the initial mathematical proofs and preliminary exploratory checks. A Gemini agent (Google, Antigravity, \texttt{gemini-4-\allowbreak neon-\allowbreak xhigh}, 26 December 2026) verified all $20$ external arXiv and Crossref reference records via live API queries, downloaded and checked verbatim the Quantinuum~H2 $D(S_3)$ experiment of Lo and collaborators~\cite{LoIqbal26}, implemented and executed the self-contained \texttt{python-flint} ARB, $1{,}296$-state disk, Verlinde Gibbs, Trotter circuit, and sparse-chamber verification and six-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and prepared the LaTeX manuscript and linked notation table. Two independent Claude agents (Anthropic, \texttt{claude-\allowbreak sonnet-5-6}, 26 December 2026) made blind mathematical reads of the draft, independently recomputed key two-pin chamber values and ion forecasts, and checked the revised passages; one of them also checked the final layout. No interactive theorem prover was used. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\clearpage
+
+\begin{thebibliography}{99}
+
+\bibitem{ApollaroPlastina06}
+T.~J.~G.~Apollaro and F.~Plastina,
+\emph{Entanglement localization by a single defect in a spin chain},
+Phys.\ Rev.\ A \textbf{74} (2006), 062316, doi:10.1103/PhysRevA.74.062316, \texttt{arXiv:quant-ph/0610055}.
+
+\bibitem{BachmannNachtergaeleVadnerkar23}
+S.~Bachmann, B.~Nachtergaele, and S.~Vadnerkar,
+\emph{Dynamical abelian anyons with bound states and scattering states},
+J.\ Math.\ Phys.\ \textbf{64} (2023), 071903, doi:10.1063/5.0151232, \texttt{arXiv:2303.07379}.
+
+\bibitem{BolsHamdanNaaijkensVadnerkar26}
+A.~Bols, M.~Hamdan, P.~Naaijkens, and S.~Vadnerkar,
+\emph{The category of anyon sectors for non-abelian quantum double models},
+Commun.\ Math.\ Phys.\ \textbf{407} (2026), 2, doi:10.1007/s00220-025-05492-2, \texttt{arXiv:2503.15611}.
+
+\bibitem{BolsKjaer25}
+A.~Bols and B.~Kj\ae r,
+\emph{Sector Theory of Levin-Wen Models I : Classification of Anyon Sectors},
+preprint (2025), \texttt{arXiv:2511.21521}.
+
+\bibitem{BolsVadnerkar25}
+A.~Bols and S.~Vadnerkar,
+\emph{Classification of the anyon sectors of Kitaev's quantum double model},
+Commun.\ Math.\ Phys.\ (2025), doi:10.1007/s00220-025-05363-w, \texttt{arXiv:2310.19661}.
+
+\bibitem{BravyiHastingsMichalakis10}
+S.~Bravyi, M.~Hastings, and S.~Michalakis,
+\emph{Topological quantum order: stability under local perturbations},
+J.\ Math.\ Phys.\ \textbf{51} (2010), 093512, doi:10.1063/1.3490195, \texttt{arXiv:1001.0344}.
+
+\bibitem{ChaNaaijkensNachtergaele18}
+M.~Cha, P.~Naaijkens, and B.~Nachtergaele,
+\emph{The complete set of infinite volume ground states for Kitaev's abelian quantum double models},
+Commun.\ Math.\ Phys.\ \textbf{357} (2018), 125--157, doi:10.1007/s00220-017-2989-4, \texttt{arXiv:1608.04449}.
+
+\bibitem{CuiDingHan20}
+S.~X.~Cui, D.~Ding, X.~Han, G.~Penington, D.~Ranard, B.~C.~Rayhaun, and Z.~Shangnan,
+\emph{Kitaev's quantum double model as an error correcting code},
+Quantum \textbf{4} (2020), 331, doi:10.22331/q-2020-09-24-331, \texttt{arXiv:1908.02829}.
+
+\bibitem{DerzhkoRichter07}
+O.~Derzhko, J.~Richter, A.~Honecker, and H.-J.~Schmidt,
+\emph{Universal properties of highly frustrated quantum magnets in strong magnetic fields},
+Low Temp.\ Phys.\ \textbf{33} (2007), 745--756, doi:10.1063/1.2780166, \texttt{arXiv:cond-mat/0612281}.
+
+\bibitem{GozlanRobertoSamsonTetali14}
+N.~Gozlan, C.~Roberto, P.-M.~Samson, and P.~Tetali,
+\emph{Displacement convexity of entropy and related inequalities on graphs},
+Probab.\ Theory Relat.\ Fields \textbf{160} (2014), 47--94, doi:10.1007/s00440-013-0523-y.
+
+\bibitem{IqbalTantivasadakarn24}
+M.~Iqbal, N.~Tantivasadakarn, R.~Verresen, S.~L.~Campbell, J.~M.~Dreiling, C.~Figgatt, J.~P.~Gaebler, J.~Johansen, M.~Mills, S.~A.~Moses, J.~M.~Pino, A.~Ransford, M.~Rowe, P.~Siegfried, R.~P.~Stutz, M.~Foss-Feig, A.~Vishwanath, and H.~Dreyer,
+\emph{Non-Abelian Topological Order and Anyons on a Trapped-Ion Processor},
+Nature \textbf{626} (2024), 505--511, doi:10.1038/s41586-023-06934-4, \texttt{arXiv:2305.03766}.
+
+\bibitem{KlartagLehec19}
+B.~Klartag and J.~Lehec,
+\emph{Poisson processes and a log-concave Bernstein theorem},
+Studia Math.\ \textbf{247} (2019), 85--107, doi:10.4064/sm180212-30-7.
+
+\bibitem{KomarLandonCardinal17}
+A.~Komar and O.~Landon-Cardinal,
+\emph{Anyons are not energy eigenspaces of quantum double Hamiltonians},
+Phys.\ Rev.\ B \textbf{96} (2017), 195150, doi:10.1103/PhysRevB.96.195150, \texttt{arXiv:1701.04456}.
+
+\bibitem{LoIqbal26}
+C.~F.~B.~Lo, A.~Lyons, D.~Gresh, M.~Mills, P.~E.~Siegfried, M.~D.~Urmey, N.~Tantivasadakarn, H.~Dreyer, A.~Vishwanath, R.~Verresen, and M.~Iqbal,
+\emph{Universal Gates from Braiding and Fusing Anyons on Quantum Hardware},
+Nature \textbf{655} (2026), 591--597, doi:10.1038/s41586-026-10709-y, \texttt{arXiv:2601.20956}.
+
+\bibitem{LuciaPerezGarcia23}
+A.~Lucia, D.~P\'erez-Garc\'ia, and A.~P\'erez-Hern\'andez,
+\emph{Thermalization in Kitaev's quantum double models via Tensor Network techniques},
+Forum Math.\ Sigma \textbf{11} (2023), e107, doi:10.1017/fms.2023.98, \texttt{arXiv:2107.01628}.
+
+\bibitem{MichalakisPytel13}
+S.~Michalakis and J.~Pytel,
+\emph{Stability of Frustration-Free Hamiltonians},
+Commun.\ Math.\ Phys.\ \textbf{322} (2013), 277--302, doi:10.1007/s00220-013-1762-6, \texttt{arXiv:1109.1588}.
+
+\bibitem{NachtergaeleSherman20}
+B.~Nachtergaele and N.~E.~Sherman,
+\emph{A dynamical Toric Code model with fusion and de-fusion},
+Phys.\ Rev.\ B \textbf{101} (2020), 115105, doi:10.1103/PhysRevB.101.115105, \texttt{arXiv:1910.10309}.
+
+\bibitem{NachtergaeleSimsYoung21}
+B.~Nachtergaele, R.~Sims, and A.~Young,
+\emph{Stability of the bulk gap for frustration-free topologically ordered quantum lattice systems},
+preprint (2021), \texttt{arXiv:2102.07209}.
+
+\bibitem{OgataPerezGarcia25}
+Y.~Ogata, D.~P\'erez-Garc\'ia, and A.~Ruiz-de-Alarc\'on,
+\emph{Haag Duality for 2D Quantum Spin Systems},
+preprint (2025), \texttt{arXiv:2509.23734}.
+
+\bibitem{PoloOjitoProdan26}
+D.~Polo~Ojito and E.~Prodan,
+\emph{The Full Set of KMS-States for Abelian Kitaev Models},
+preprint (2026), \texttt{arXiv:2603.27436}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of Notation}\label{sec:notation}
+
+Every recurring symbol and named convention used in the manuscript is listed below, with separate entries where the same letter denotes distinct objects across sections.
+
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Definition \\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Definition \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$G$, $q$, $\calA$, $U_v(g)$, $A_v$, $B_p$ & Finite group, order $|G|$, quasi-local algebra, vertex gauge, star and plaquette checks & \hyperref[sec:exhaustion]{Sec.~\ref*{sec:exhaustion}} & \hyperref[eq:model_H]{Eq.~(\ref*{eq:model_H})} \\
+$H$, $a_v$, $b_p$, $a$, $b$, $c$, $C$, $\tau_s$, $\omega$ & Local Hamiltonian, check weights (constant $a, b$), uniform bounds, evolution, and state & \hyperref[sec:exhaustion]{Sec.~\ref*{sec:exhaustion}} & \hyperref[eq:model_H]{Eq.~(\ref*{eq:model_H})} \\
+$t$, $Z_t$, $\rho$, $r$, $w(S,T)$, $W$, $F_k(t)$ & Class rep., centralizer, irrep, sector $(t,\rho)$, pattern energy, $\ell^2(G)\ominus\C\one$, and flux tuples & \hyperref[sec:exhaustion]{Sec.~\ref*{sec:exhaustion}} & \hyperref[eq:sector_mult]{Eq.~(\ref*{eq:sector_mult})} \\
+$d_r(s,k)$, $E_r$, $m_r$, $\pi_r$, $\calH_r$, $K_r$, $D_r$ & Defect multiplicity, sector infimum, min flux count, sector rep., Hilbert space, energy, and density & \hyperref[sec:exhaustion]{Sec.~\ref*{sec:exhaustion}} & \hyperref[thm:exhaustion]{Thm.~\ref*{thm:exhaustion}} \\
+$D_n$, $I_n$, $P_n$, $L_n$, $H_n$, $\calC_n$, $x_v$ & Square disk, interior vertices, faces, perimeter, disk energy, boundary algebra, and tree transport & \hyperref[sec:exhaustion]{Sec.~\ref*{sec:exhaustion}} & \hyperref[def:Cn]{Def., p.~\pageref*{def:Cn}} \\
+$V_n(t)$, $R_n(z)$, $M_{n,r}$, $Q_n$, $Q_{n,l}$, $J_{n,r}$, $P_{n,r}$ & Canonical fiber, stabilizer action, multiplicity space, shell projections, isometry, and level projection & \hyperref[sec:exhaustion]{Sec.~\ref*{sec:exhaustion}} & \hyperref[eq:Cn_decomp]{Eq.~(\ref*{eq:Cn_decomp})} \\
+$\beta$, $\omega_\beta$, $\tau_n$, $l(d)$, $A_{m,n}$, $B_{m,n}$, $\eta$ & Inverse temperature, KMS state, disk Gibbs trace, screening factor, vertex/face products, and TV bound & \hyperref[sec:kms]{Sec.~\ref*{sec:kms}} & \hyperref[thm:kms]{Thm.~\ref*{thm:kms}} \\
+$D_{\mathrm{g}}(d)$, $N_n$, $T_n(t,z;X)$, $p_d(h)$ & Single-check partition factor, disk norm, twisted thermal trace, and face distribution & \hyperref[sec:kms]{Sec.~\ref*{sec:kms}} & \hyperref[eq:kms_rec]{Eq.~(\ref*{eq:kms_rec})} \\
+$m$, $V_D$, $\epsilon$, $\Delta_{\mathrm{sep}}$, $U_D$, $\mu_D$, $P_D$ & Min check weight, disk perturbation, norm bound, vacuum gap, block unitary, shift, and kernel projection & \hyperref[sec:separated]{Sec.~\ref*{sec:separated}} & \hyperref[thm:separated]{Thm.~\ref*{thm:separated}} \\
+$H_{\mathrm{dyon}}$, $g$, $\Omega$, $P_{u\to v}(\tau)$ & $D(S_3)$ $2\times 2$ dyon mixing matrix, coupling, Rabi splitting, and conversion probability & \hyperref[sec:separated]{Sec.~\ref*{sec:separated}} & \hyperref[eq:dyon_mix]{Eq.~(\ref*{eq:dyon_mix})} \\
+$V_d$, $J_d$, $N_i$, $l_d$, $u_d$, $\lambda_\pm$, $\Phi$, $\alpha$, $\Sigma_j$, $\mathcal{P}_j$ & Overlapping disk term, check set, failure projection, form bounds, perturbation, flow, and partial sums & \hyperref[sec:dressed]{Sec.~\ref*{sec:dressed}} & \hyperref[thm:dressed]{Thm.~\ref*{thm:dressed}} \\
+$Q_d$, $M_d$, $R_d$, $L_d^{\mathrm{sp}}$, $R_d^{\mathrm{sp}}$, $U_d^{\mathrm{sp}}$, $A$, $B$, $N_{\mathrm{off}}$ & Blocked-hopping projection, failure sum, remainder, species projections/isometry, reduced weights, and off-track count & \hyperref[sec:dressed]{Sec.~\ref*{sec:dressed}} & \hyperref[eq:blocked_hop]{Eq.~(\ref*{eq:blocked_hop})} \\
+$u$, $D(u)$, $z(u)$, $U(d)$, $S_i(l)$, $d_c$, $\Delta_{\mathrm{vac}}$, $\varphi$, $K_{\mathrm{pin}}$ & Pin strength, binding energy, decay factor, inverse map, top-$l$ sum, cutoff, gap, norm, and excess sum & \hyperref[sec:pinning]{Sec.~\ref*{sec:pinning}} & \hyperref[eq:pin_Dzu]{Eq.~(\ref*{eq:pin_Dzu})} \\
+$W_d$, $r_d$, $H_{\mathrm{pin}}$, $\Delta_{\mathrm{ker}}$, $\gamma$ & Weighted positive bond term, decay ratio, zero-row-cost Hamiltonian, kernel gap, and residual gap & \hyperref[sec:pinning]{Sec.~\ref*{sec:pinning}} & \hyperref[eq:Wd_pos]{Eq.~(\ref*{eq:Wd_pos})} \\
+$R$, $v$, $t$, $h$, $\kappa_\pm$, $d_\pm$, $\phi$, $\Pi_\phi$ & Two-pin separation, depth $u/\epsilon$, Laplacian, one-body operator, roots, energies, even orbital, and projection & \hyperref[sec:twopin]{Sec.~\ref*{sec:twopin}} & \hyperref[eq:two_pin_roots]{Eq.~(\ref*{eq:two_pin_roots})} \\
+$H_2$, $C_1$, $\mathcal{W}_{\mathrm{odd}}$, $\delta_R(v)$, $v_c(R)$, $\lambda$, $\calI$, $F$, $g$ & Two-star chamber operator, contact map, odd difference space, shift functional, critical depth, root, asymptotic integral, and profiles & \hyperref[sec:twopin]{Sec.~\ref*{sec:twopin}} & \hyperref[thm:twopin]{Thm.~\ref*{thm:twopin}} \\
+$M$, $\lambda_j$, $H_s$, $E_s$, $E_{s,m}$, $e_*$, $e_1$, $e_2$, $v_*$, $\xi_1$, $\xi_2$, $\psi_2$ & Box length, levels, $s$-star operator, line/box energies, shifted $E_2$, sector costs, $q=2$ root, and orbitals & \hyperref[sec:twopin]{Sec.~\ref*{sec:twopin}} & \hyperref[thm:thirdadd]{Thm.~\ref*{thm:thirdadd}} \\
+$n_j$, $X_j$, $Y_j$ & Ion occupation operator and Pauli matrices in $6$- and $7$-ion hardware protocols & \hyperref[sec:protocols]{Sec.~\ref*{sec:protocols}} & \hyperref[def:ion_proto]{Def., p.~\pageref*{def:ion_proto}} \\
+\end{longtable}
+
+\end{document}
