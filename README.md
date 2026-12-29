@@ -19,7 +19,7 @@ We establish complete algebraic ground-state exhaustion, positive-temperature un
 ## Repository Contents
 
 - `tex/main.tex` — Complete self-contained LaTeX manuscript (10 Theorems, 1 Corollary, 1 Proposition, linked Table of Notation).
-- `tex/main.pdf` — Compiled manuscript.
+- [`tex/main.pdf`](tex/main.pdf) — Compiled manuscript.
 - `tex/figures/*.pdf` — Six vector PDF figures regenerated from `code/verify_and_plot.py`.
 - `code/verify_and_plot.py` — Independent `python-flint` ARB, exact $1{,}296$-state $D(S_3)$ disk, Verlinde Gibbs, $64$/$128$-dimensional Trotter circuit, two-sided quadratic $\delta_R(v)$, and sparse-chamber verification and figure-generation script.
 - `data/verification_summary.json` — Machine-readable summary of all certified checks.
